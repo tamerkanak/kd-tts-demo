@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilgi Damıtma · TTS Demo</title>
+<meta name="description" content="Konuşma sentezinde bilgi damıtma: Tacotron 2 öğretmen, FastSpeech öğrenci. Sesler, grafikler ve ölçümler bir dizüstü bilgisayarın işlemcisinde üretildi.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <h1>Öğretmenden öğrenciye: konuşma sentezinde bilgi damıtma</h1>
+  <p class="lead">
+    <b>Öğretmen:</b> Tacotron 2 (sesi kare kare üretir) ·
+    <b>Öğrenci:</b> FastSpeech (öğretmenin ürettiği seslerle eğitildi, hepsini bir seferde üretir) ·
+    <b>Karşılaştırma:</b> FastSpeech 2 (gerçek kayıtlarla eğitildi).
+  </p>
+  <p class="notice">
+    Bu sayfa, derste canlı çalıştırdığım uygulamanın web sürümü. Modeller tarayıcıda çalışmıyor:
+    buradaki sesler, grafikler ve sayılar aynı kodla bir dizüstü bilgisayarın işlemcisinde
+    (<span data-meta="cpu"></span>, <span data-meta="threads"></span> iş parçacığı, GPU yok) önceden üretildi.
+    <span data-repo>Kendi cümlenizi denemek için uygulamayı <a href="https://github.com/tamerkanak/kd-tts-demo">GitHub deposundan</a> indirip çalıştırabilirsiniz.</span>
+  </p>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Bölümler">
+    <button role="tab" data-tab="t1">1 · Öğretmen ve öğrenci</button>
+    <button role="tab" data-tab="t2">2 · Damıtma nasıl oldu?</button>
+    <button role="tab" data-tab="t3">3 · Hız ayarı</button>
+    <button role="tab" data-tab="t4">4 · Sıcaklık (T)</button>
+    <button role="tab" data-tab="t5">5 · Ölçüm sonuçları</button>
+  </nav>
+
+  <!-- 1 · compare -->
+  <section class="panel" id="t1" role="tabpanel">
+    <div class="block">
+      <span class="lbl">İngilizce bir cümle</span>
+      <div class="sentence" data-sentence></div>
+      <div class="chips" data-chips="all"></div>
+    </div>
+    <div class="block seedbox">
+      <span class="lbl">Öğretmenin rastgelelik tohumu (seed)</span>
+      <div class="seedrow">
+        <div class="seg" data-seeds></div>
+        <button class="btn" data-reroll>Öğretmeni farklı bir tohumla tekrar çalıştır</button>
+      </div>
+      <p class="info">Tacotron 2 çıkarımda da dropout kullanır, her çalıştırmada biraz farklı konuşur.
+        Öğrenci her seferinde aynı sesi üretir. Her cümle için 5 tohum önceden üretildi.</p>
+    </div>
+    <div class="headline" id="headline"></div>
+    <div class="cols" id="cols"></div>
+    <figure class="figblock"><img id="timing" alt="Üç modelin üretim süresi: model ve ortak vocoder"></figure>
+    <figure class="figblock"><img id="attention" alt="Öğretmenin dikkat haritası"></figure>
+  </section>
+
+  <!-- 2 · inside KD -->
+  <section class="panel" id="t2" role="tabpanel" hidden>
+    <p class="desc">Öğrenci eğitilirken öğretmenden iki şey aldı: <b>her ses biriminin kaç kare süreceği</b>
+      (öğretmenin dikkat haritasından sayıldı) ve <b>hedef ses</b> (öğretmenin kendi ürettiği mel-spektrogramlar).
+      Aşağıda öğrencinin kendi süre tahminini öğretmeninkiyle karşılaştırıyoruz, sonra öğrenciyi öğretmenin
+      süreleriyle konuşturuyoruz.</p>
+    <div class="block">
+      <span class="lbl">İngilizce bir cümle</span>
+      <div class="sentence" data-sentence></div>
+      <div class="chips" data-chips="all"></div>
+      <p class="info">Öğretmenin tohumu: <b data-seed-now></b> (1. sekmeden değiştirilebilir)</p>
+    </div>
+    <figure class="figblock"><img id="dur" alt="Her ses biriminin kare sayısı: öğretmen ve öğrenci"></figure>
+    <p class="stats" id="durstats"></p>
+    <div class="cols three">
+      <div class="block"><span class="lbl">Öğretmen (Tacotron 2)</span><audio controls preload="none" id="a-t"></audio></div>
+      <div class="block"><span class="lbl">Öğrenci, kendi süreleriyle</span><audio controls preload="none" id="a-s"></audio></div>
+      <div class="block"><span class="lbl">Öğrenci, öğretmenin süreleriyle</span><audio controls preload="none" id="a-b"></audio></div>
+    </div>
+  </section>
+
+  <!-- 3 · speed -->
+  <section class="panel" id="t3" role="tabpanel" hidden>
+    <p class="desc">Öğrenci süreleri açıkça tahmin ettiği için konuşma hızını tek bir sayıyla değiştirebiliriz.</p>
+    <div class="block">
+      <span class="lbl">İngilizce bir cümle</span>
+      <div class="sentence" id="speed-sentence"></div>
+      <div class="chips" id="speed-chips"></div>
+    </div>
+    <div class="block">
+      <label class="lbl" for="speed">Konuşma hızı: <b id="speed-val"></b></label>
+      <input type="range" id="speed" min="0" step="1">
+      <div class="ticks" id="speed-ticks"></div>
+    </div>
+    <div class="block"><span class="lbl">Öğrenci (FastSpeech)</span><audio controls preload="none" id="a-speed"></audio></div>
+    <p class="stats" id="speed-md"></p>
+  </section>
+
+  <!-- 4 · temperature -->
+  <section class="panel" id="t4" role="tabpanel" hidden>
+    <p class="desc">Hinton'un örneği: öğretmen bir <b>BMW</b> fotoğrafına bakıyor. Sert etiket yalnızca "BMW" der.
+      Öğretmenin yumuşak cevabı ise "biraz çöp kamyonuna benziyor, havuca hiç benzemiyor" bilgisini de taşır.
+      <b>T</b> büyüdükçe bu küçük olasılıklar görünür olur ve öğrenci onları da öğrenir.<br>
+      <i>Sayılar örnek amaçlı, gerçek bir sınıflandırıcıdan gelmiyor.</i> TTS'te öğretmenin cevabı bir sınıf
+      değil, bir mel-spektrogram; bu yüzden FastSpeech doğrudan öğretmenin ürettiği sesleri hedef aldı.</p>
+    <div class="block">
+      <label class="lbl" for="temp">Sıcaklık T: <b id="temp-val"></b></label>
+      <input type="range" id="temp" min="0" step="1">
+    </div>
+    <figure class="figblock"><img id="temp-fig" alt="Sıcaklığa göre öğretmenin olasılıkları"></figure>
+  </section>
+
+  <!-- 5 · results -->
+  <section class="panel results" id="t5" role="tabpanel" hidden></section>
+</main>
+
+<footer class="wrap">
+  <h2>Modeller</h2>
+  <ul id="model-links"></ul>
+  <p>Hepsi ESPnet'in LJSpeech tarifinden (İngilizce, tek kadın konuşmacı). Ortak vocoder:
+    <a href="https://huggingface.co/espnet/fastspeech2_conformer_hifigan">HiFi-GAN</a>.
+    Otomatik dinleyici: <a href="https://huggingface.co/distil-whisper/distil-small.en">Distil-Whisper small.en</a>,
+    o da damıtılmış bir model.</p>
+  <p class="muted">Machine Learning and Reasoning dersi final demosu · ölçüm tarihi <span data-meta="date"></span></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

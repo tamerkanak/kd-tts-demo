@@ -1,0 +1,17 @@
+# Python 3.12, CPU only. Install torch first from the CPU index:
+#   uv pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0 torchaudio==2.11.1
+#   uv pip install -r requirements.txt
+# pyworld is not needed (training-time pitch only; kd_tts/engine.py stubs it).
+espnet==202612
+espnet-model-zoo==0.1.11
+espnet-tts-frontend==0.0.4
+g2p-en==2.1.0
+nltk==3.10.4
+transformers==5.26.0
+huggingface-hub==2.6.0
+gradio==6.33.0
+matplotlib==3.11.2
+soundfile==0.14.0
+librosa==1.0.1
+numpy==2.5.5
+scipy==1.18.1

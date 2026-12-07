@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-07",
+  "cpu": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+  "torch": "2.11.0+cpu",
+  "threads": 4,
+  "wall_s": 809.371590900002
+}
