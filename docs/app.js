@@ -1,195 +1,198 @@
-// Static version of app.py: the same five tabs, driven by pre-rendered outputs in data.js.
+// Guided demo: five steps, each with one claim, one action and one number.
+// Everything played or drawn here was rendered ahead of time by scripts/export_site.py (data.js).
 (() => {
   "use strict";
   const KD = window.KD;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const num = (x, nd = 2) => x.toFixed(nd).replace(".", ","); // Turkish decimal comma
-  const pct = (x, nd = 0) => "%" + num(100 * x, nd);
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const KEYS = Object.keys(KD.models);
+  const S = Object.fromEntries(KD.sentences.map((s) => [s.sid, s]));
+  const MAIN = S.n2;  // "Hello everyone, today I will show you …"
+  const HARD = S.h1;  // "the the the …"
 
-  const state = { tab: "t1", sid: "n2", seed: 0, speedSid: KD.speed.sids[0], speedIdx: KD.speed.factors.indexOf(1.0), tempIdx: 0 };
-  const sentence = () => KD.sentences.find((s) => s.sid === state.sid);
+  $$("[data-say]").forEach((el) => (el.textContent = S[el.dataset.say].text));
 
-  // ------------------------------------------------------------------ header bits
-  $$("[data-meta]").forEach((el) => (el.textContent = KD.meta[el.dataset.meta]));
+  // ---------------------------------------------------------------- one shared player
+  const player = new Audio();
+  let current = null; // the .play button that owns the player
+  const ICONS = '<svg class="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>'
+    + '<svg class="i-pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
 
-  // ------------------------------------------------------------------ tabs
-  function showTab(id, push = true) {
-    if (!$("#" + id)) id = "t1";
-    state.tab = id;
-    $$(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === id)));
-    $$(".panel").forEach((p) => (p.hidden = p.id !== id));
-    $$("audio").forEach((a) => a.pause());
-    if (push) history.replaceState(null, "", "#" + id);
+  function release() {
+    if (!current) return;
+    current.setAttribute("aria-pressed", "false");
+    current.closest(".take")?.style.setProperty("--p", "0%");
+    current = null;
   }
-  $$(".tabs button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
-  window.addEventListener("hashchange", () => showTab(location.hash.slice(1), false));
+  function play(btn) {
+    if (current === btn && !player.paused) { player.pause(); release(); return; }
+    release();
+    current = btn;
+    btn.setAttribute("aria-pressed", "true");
+    player.src = btn.dataset.src;
+    player.play().catch(release);
+  }
+  player.addEventListener("timeupdate", () => {
+    const row = current?.closest(".take");
+    if (row && player.duration) row.style.setProperty("--p", (100 * player.currentTime / player.duration) + "%");
+  });
+  player.addEventListener("ended", release);
 
-  // Only one sound at a time: starting one pauses the others.
-  document.addEventListener("play", (e) => $$("audio").forEach((a) => a !== e.target && a.pause()), true);
-
-  // ------------------------------------------------------------------ sentence chips (tabs 1 and 2)
-  function makeChip(label, pressed, hard, onClick) {
+  function playButton(src, label) {
     const b = document.createElement("button");
-    b.className = "chip" + (hard ? " hard" : "");
-    b.textContent = label;
-    b.setAttribute("aria-pressed", String(pressed));
-    b.addEventListener("click", onClick);
+    b.type = "button";
+    b.className = "play";
+    b.dataset.src = src;
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", label + " dinle");
+    b.innerHTML = ICONS;
+    b.addEventListener("click", () => play(b));
     return b;
   }
-  function renderChips() {
-    $$('[data-chips="all"]').forEach((box) => {
-      box.replaceChildren(
-        ...KD.sentences.map((s) =>
-          makeChip(s.label, s.sid === state.sid, s.kind === "hard", () => { state.sid = s.sid; render(); })
-        )
-      );
-    });
-    $$("[data-sentence]").forEach((el) => (el.textContent = sentence().text));
+
+  // A row: play button, who, optional number, optional transcript.
+  function take({ cls, src, who, sub, numHtml = "", heard = null }) {
+    const row = document.createElement("div");
+    row.className = "take " + cls;
+    row.append(playButton(src, who));
+    row.insertAdjacentHTML("beforeend",
+      `<div class="who">${esc(who)}${sub ? `<small>${esc(sub)}</small>` : ""}</div><div class="num">${numHtml}</div>`
+      + (heard != null ? `<p class="heard">${heard}</p>` : ""));
+    return row;
   }
 
-  // ------------------------------------------------------------------ tab 1: compare
-  const seeds = $("[data-seeds]");
-  seeds.replaceChildren(
-    ...KD.seeds.map((n) => {
-      const b = document.createElement("button");
-      b.textContent = n;
-      b.setAttribute("aria-label", "Tohum " + n);
-      b.addEventListener("click", () => { state.seed = n; render(); });
-      return b;
-    })
+  // ---------------------------------------------------------------- step 1: speed race
+  const T = MAIN.timing.tacotron2.acoustic_s, St = MAIN.timing.fastspeech.acoustic_s;
+  const lanes = [
+    { cls: "t", name: "Öğretmen", sub: "Tacotron 2", time: T },
+    { cls: "s", name: "Öğrenci", sub: "FastSpeech", time: St },
+  ];
+  $("#race-lanes").innerHTML = lanes.map((l) => `
+    <div class="lane ${l.cls}">
+      <div class="lane-name">${l.name}<small>${l.sub}</small></div>
+      <div class="track"><div class="fill"></div><div class="runner"></div></div>
+      <div class="result"></div>
+    </div>`).join("");
+  const laneEls = $$("#race-lanes .lane");
+  const go = $("#race-go"), clock = $("#race-clock");
+  let raf = 0;
+
+  function race() {
+    cancelAnimationFrame(raf);
+    $("#race-verdict").hidden = true;
+    laneEls.forEach((el) => { el.classList.remove("done"); el.style.setProperty("--p", 0); $(".result", el).textContent = ""; });
+    go.disabled = true;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = (now - t0) / 1000;
+      clock.textContent = num(Math.min(t, T));
+      lanes.forEach((l, i) => {
+        const el = laneEls[i];
+        el.style.setProperty("--p", Math.min(t / l.time, 1));
+        if (t >= l.time && !el.classList.contains("done")) {
+          el.classList.add("done");
+          $(".result", el).textContent = num(l.time) + " s";
+        }
+      });
+      if (t < T) { raf = requestAnimationFrame(tick); return; }
+      go.disabled = false;
+      go.textContent = "Tekrar";
+      $("#race-x").textContent = num(T / St, 1) + "×";
+      $("#race-verdict").hidden = false;
+      $("#race-live").textContent = `Öğretmen ${num(T)} saniye, öğrenci ${num(St)} saniye.`;
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  go.addEventListener("click", race);
+
+  const tTot = T + MAIN.timing.tacotron2.vocoder_s, sTot = St + MAIN.timing.fastspeech.vocoder_s;
+  $("#race-note").textContent =
+    `Bu bilgisayarda ölçülen model süreleri, gerçek hızında. Sesi dalgaya çeviren ortak vocoder da sayılınca fark ${num(tTot / sTot, 1)}×.`;
+
+  // ---------------------------------------------------------------- step 2: what the listener heard
+  // Words of the transcript that are not in the longest common subsequence with the sentence are marked red.
+  const norm = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
+  function markHeard(ref, hyp) {
+    const r = ref.split(/[\s-]+/).map(norm).filter(Boolean);
+    const parts = []; // {text, key} for every hyphen part of every word
+    hyp.split(/\s+/).filter(Boolean).forEach((word, wi) =>
+      word.split("-").forEach((text, pi) => parts.push({ text, key: norm(text), wi, first: pi === 0 })));
+    const h = parts.map((p) => p.key);
+    const L = Array.from({ length: r.length + 1 }, () => new Array(h.length + 1).fill(0));
+    for (let i = r.length - 1; i >= 0; i--)
+      for (let j = h.length - 1; j >= 0; j--)
+        L[i][j] = r[i] && r[i] === h[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const ok = new Array(h.length).fill(false);
+    for (let i = 0, j = 0; i < r.length && j < h.length;) {
+      if (r[i] === h[j]) { ok[j] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+    }
+    return parts.map((p, j) => {
+      const t = !p.key || ok[j] ? esc(p.text) : `<mark class="w">${esc(p.text)}</mark>`;
+      return (j === 0 ? "" : p.first ? " " : "-") + t;
+    }).join("");
+  }
+  const wer = (r) => `%${num(100 * r.wer, 0)}<small>yanlış</small>`;
+  const t0 = MAIN.runs.tacotron2[0], s0 = MAIN.runs.fastspeech;
+  $("#s2-takes").replaceChildren(
+    take({ cls: "t", src: MAIN.audio.tacotron2[0], who: "Öğretmen", sub: "Tacotron 2", numHtml: wer(t0), heard: markHeard(MAIN.text, t0.hyp) }),
+    take({ cls: "s", src: MAIN.audio.fastspeech, who: "Öğrenci", sub: "FastSpeech", numHtml: wer(s0), heard: markHeard(MAIN.text, s0.hyp) }),
   );
-  $("[data-reroll]").addEventListener("click", () => {
-    state.seed = (state.seed + 1) % KD.seeds.length;
-    render();
-    $('#cols [data-model="tacotron2"] audio').play().catch(() => {});
-  });
 
-  $("#cols").replaceChildren(
-    ...KEYS.map((key) => {
-      const m = KD.models[key];
-      const col = document.createElement("div");
-      col.className = "col";
-      col.dataset.model = key;
-      col.style.setProperty("--model", m.color);
-      col.innerHTML = `<h3>${esc(m.role)}: ${esc(m.name)}</h3><p class="how">${esc(m.how)}</p>
-        <audio controls preload="none"></audio><div class="metrics"></div><div class="heard"></div>
-        <img alt="${esc(m.name)} mel-spektrogramı">`;
-      return col;
-    })
-  );
-
-  function runOf(s, key) {
-    return key === "tacotron2" ? s.runs.tacotron2[state.seed] : s.runs[key];
-  }
-  function metricsHtml(r, key) {
-    const total = r.acoustic_s + r.vocoder_s;
-    return `<b>Model:</b> ${num(r.acoustic_s)} s · <b>Vocoder:</b> ${num(r.vocoder_s)} s<br>
-      <b>Ses uzunluğu:</b> ${num(r.audio_s, 1)} s · <b>RTF:</b> ${num(total / r.audio_s)}
-      (yalnız model: ${num(r.acoustic_s / r.audio_s, 3)})<br>
-      <b>Parametre:</b> ${num(KD.models[key].params_m, 1)} M · <b>Kare:</b> ${r.frames}`;
-  }
-
-  function renderCompare() {
-    const s = sentence();
-    $$("button", seeds).forEach((b, i) => b.setAttribute("aria-pressed", String(i === state.seed)));
-    const t = s.timing.tacotron2, st = s.timing.fastspeech;
-    const voc = KEYS.map((k) => s.timing[k].vocoder_s);
-    $("#headline").innerHTML = `<h3>Öğrenci, akustik aşamada öğretmenden <b>${num(t.acoustic_s / st.acoustic_s, 1)}× hızlı</b></h3>
-      <p>Öğretmen ${num(t.acoustic_s)} s, öğrenci ${num(st.acoustic_s)} s. Ardından üçü de aynı vocoder'ı kullanıyor
-      (burada ${num(Math.min(...voc), 1)}–${num(Math.max(...voc), 1)} s, ses uzadıkça artar), bu yüzden uçtan uca fark daha küçük:
-      <b>${num((t.acoustic_s + t.vocoder_s) / (st.acoustic_s + st.vocoder_s), 1)}×</b>.</p>
-      <p class="muted">Bu cümlede öğretmenin 5 tohumla, öğrencilerin 3 tekrarla çalıştırılmasının medyanı.
-      Modellerin kutularındaki süreler seçili çalıştırmaya ait.</p>`;
-
-    KEYS.forEach((key) => {
-      const col = $(`#cols [data-model="${key}"]`);
-      const r = runOf(s, key);
-      const isT = key === "tacotron2";
-      const src = isT ? s.audio.tacotron2[state.seed] : s.audio[key];
-      const audio = $("audio", col);
-      if (audio.getAttribute("src") !== src) audio.src = src;
-      $(".metrics", col).innerHTML = metricsHtml(r, key);
-      $(".heard", col).innerHTML = r.hyp != null && r.wer != null
-        ? `🎧 Dinleyici şunu duydu: <q>${esc(r.hyp)}</q><br>Kelime hata oranı: <b>${pct(r.wer)}</b>`
-        : "";
-      $("img", col).src = isT ? s.mel.tacotron2[state.seed] : s.mel[key];
-    });
-    $("#timing").src = s.timing_fig;
-    $("#attention").src = s.att[state.seed];
-  }
-
-  // ------------------------------------------------------------------ tab 2: inside KD
-  function renderInside() {
-    const s = sentence(), d = s.dur_stats[state.seed];
-    $("[data-seed-now]").textContent = state.seed;
-    $("#dur").src = s.dur[state.seed];
-    $("#durstats").innerHTML = `Fark en fazla 2 kare olan ses birimi oranı: <b>${pct(d.within2)}</b> (1 kare ≈ 11,6 ms).
-      En büyük fark ${d.maxdiff} kare: öğretmenin takıldığı yerler grafikteki sivri tepeler.<br>
-      Toplam uzunluk: öğretmen ${d.teacher_frames} kare, öğrenci ${d.student_frames} kare,
-      öğretmenin süreleriyle öğrenci ${d.borrowed_frames} kare.`;
-    const set = (id, src) => { const a = $(id); if (a.getAttribute("src") !== src) a.src = src; };
-    set("#a-t", s.audio.tacotron2[state.seed]);
-    set("#a-s", s.audio.fastspeech);
-    set("#a-b", s.borrowed[state.seed]);
-  }
-
-  // ------------------------------------------------------------------ tab 3: speed
-  const speed = $("#speed");
-  speed.max = KD.speed.factors.length - 1;
-  $("#speed-ticks").replaceChildren(
-    ...KD.speed.factors.map((f) => Object.assign(document.createElement("span"), { textContent: num(f, 1) + "×" }))
-  );
-  function renderSpeed(play = false) {
-    const s = KD.sentences.find((x) => x.sid === state.speedSid);
-    $("#speed-sentence").textContent = s.text;
-    $("#speed-chips").replaceChildren(
-      ...KD.speed.sids.map((sid) => {
-        const x = KD.sentences.find((y) => y.sid === sid);
-        return makeChip(x.label, sid === state.speedSid, false, () => { state.speedSid = sid; renderSpeed(true); });
-      })
+  // ---------------------------------------------------------------- step 3: the hard sentence
+  let tryIdx = 0;
+  $("#s3-good").src = KD.guided.att_normal;
+  const tries = $("#s3-tries");
+  tries.replaceChildren(...KD.seeds.map((seed, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = `Deneme ${i + 1}`;
+    b.addEventListener("click", () => { tryIdx = i; renderHard(); play($("#s3-takes .take.t .play")); });
+    return b;
+  }));
+  function renderHard() {
+    $$("button", tries).forEach((b, i) => b.setAttribute("aria-pressed", String(i === tryIdx)));
+    release();
+    $("#s3-takes").replaceChildren(
+      take({ cls: "t", src: HARD.audio.tacotron2[tryIdx], who: "Öğretmen", sub: `${tryIdx + 1}. deneme` }),
+      take({ cls: "s", src: HARD.audio.fastspeech, who: "Öğrenci", sub: "her denemede aynı" }),
     );
-    speed.value = state.speedIdx;
-    const r = KD.speed.runs[state.speedSid][state.speedIdx];
-    $("#speed-val").textContent = num(r.factor, 1) + "×";
-    const a = $("#a-speed");
-    if (a.getAttribute("src") !== r.audio) a.src = r.audio;
-    if (play) a.play().catch(() => {});
-    $("#speed-md").innerHTML = `Hız <b>${num(r.factor, 1)}×</b> → ses <b>${num(r.audio_s, 1)} s</b>,
-      üretim ${num(r.acoustic_s)} s + vocoder ${num(r.vocoder_s)} s. Öğrenci her ses biriminin süresini açıkça
-      tahmin ettiği için hız tek bir çarpanla ayarlanıyor; öğretmende böyle bir düğme yok.`;
+    $("#s3-bad").src = KD.guided.att_hard[tryIdx];
   }
-  speed.addEventListener("input", () => { state.speedIdx = +speed.value; renderSpeed(false); });
-  speed.addEventListener("change", () => { state.speedIdx = +speed.value; renderSpeed(true); });
+  renderHard();
 
-  // ------------------------------------------------------------------ tab 4: temperature
-  const temp = $("#temp");
-  temp.max = KD.temps.length - 1;
-  KD.temp_figs.forEach((src) => { new Image().src = src; }); // small files; preload so the slider feels live
-  function renderTemp() {
-    temp.value = state.tempIdx;
-    $("#temp-val").textContent = num(KD.temps[state.tempIdx], 1);
-    $("#temp-fig").src = KD.temp_figs[state.tempIdx];
-  }
-  temp.addEventListener("input", () => { state.tempIdx = +temp.value; renderTemp(); });
+  // ---------------------------------------------------------------- step 4: durations
+  $("#s4-fig").src = KD.guided.dur; // a typical run: 86% agreement, the median
 
-  // ------------------------------------------------------------------ tab 5 + footer
-  $("#t5").innerHTML = KD.results_html;
-  $("#model-links").innerHTML = KEYS.map((k) => {
-    const m = KD.models[k];
-    return `<li><b>${esc(m.role)}:</b> <a href="https://huggingface.co/${m.tag}">${esc(m.name)}</a>
-      (${num(m.params_m, 1)} M parametre). ${esc(m.how)}</li>`;
-  }).join("");
+  // ---------------------------------------------------------------- step 5: speed control
+  const speeds = KD.speed.runs.n2;
+  const normal = speeds.find((r) => r.factor === 1.0);
+  const speedBox = $("#s5-speeds");
+  speedBox.replaceChildren(...speeds.map((r) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = num(r.factor, 1).replace(",0", "") + "×";
+    b.addEventListener("click", () => {
+      $$("button", speedBox).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      release();
+      player.src = r.audio;
+      player.play().catch(() => {});
+      $("#s5-note").textContent = `Ses ${num(r.audio_s, 1)} s (normal hızda ${num(normal.audio_s, 1)} s). Öğretmende böyle bir ayar yok.`;
+    });
+    return b;
+  }));
+  $("#s5-note").textContent = "Öğrenci her sesin süresini bildiği için hız tek bir sayıyla değişiyor. Öğretmende böyle bir ayar yok.";
 
-  function render() {
-    renderChips();
-    renderCompare();
-    renderInside();
-  }
-  render();
-  renderSpeed(false);
-  renderTemp();
-  showTab(location.hash.slice(1) || "t1", false);
+  $("#results").innerHTML = KD.results_html;
+
+  // ---------------------------------------------------------------- rail: highlight the step in view
+  const links = Object.fromEntries($$("#steps-nav a").map((a) => [a.getAttribute("href").slice(1), a]));
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      Object.values(links).forEach((a) => a.removeAttribute("aria-current"));
+      links[e.target.id]?.setAttribute("aria-current", "step");
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  $$(".step").forEach((s) => seen.observe(s));
 })();

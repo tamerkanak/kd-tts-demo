@@ -130,6 +130,43 @@ def durations_figure(tokens: list[str], teacher: np.ndarray, student: np.ndarray
     return fig
 
 
+def _plain_axes(ax) -> None:
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+
+
+def attention_clean(att_w: np.ndarray):
+    """Attention map for the guided web page: no title or ticks; the page carries the caption."""
+    fig, ax = plt.subplots(figsize=(10.5, 2.5), layout="constrained")
+    ax.imshow(att_w.T, origin="lower", aspect="auto", cmap=RAMP, vmin=0, vmax=1, interpolation="nearest")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_xlabel("zaman →")
+    ax.set_ylabel("metin →")
+    return fig
+
+
+def durations_clean(teacher: np.ndarray, student: np.ndarray):
+    """Frames per sound, teacher vs student, labeled in place instead of a legend."""
+    n = min(len(teacher), len(student))
+    x = np.arange(n)
+    fig, ax = plt.subplots(figsize=(10.5, 3.0), layout="constrained")
+    for series, key in ((teacher, "tacotron2"), (student, "fastspeech")):
+        ax.plot(x, series[:n], color=COLORS[key], linewidth=2.6, marker="o", markersize=4)
+    top = max(teacher[:n].max(), student[:n].max())
+    ax.text(0, top * 1.08, "Öğretmen", color=COLORS["tacotron2"], fontsize=13, fontweight="bold")
+    ax.text(n * 0.13, top * 1.08, "Öğrenci", color=COLORS["fastspeech"], fontsize=13, fontweight="bold")
+    ax.set_ylim(0, top * 1.25)
+    ax.set_xlim(-0.5, n - 0.5)
+    ax.set_xticks([])
+    ax.set_xlabel("cümledeki sesler, sırayla →")
+    ax.set_ylabel("süre (kare)")
+    ax.yaxis.grid(True, color=GRID)
+    ax.set_axisbelow(True)
+    _plain_axes(ax)
+    return fig
+
+
 def temperature_figure(classes: list[str], probs: np.ndarray, T: float):
     fig, ax = plt.subplots(figsize=(8.5, 3.4), layout="constrained")
     x = np.arange(len(classes))
