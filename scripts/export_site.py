@@ -10,7 +10,7 @@ ahead of time with the same code the live app uses:
 Run scripts/benchmark.py first. Then:
 
     python scripts/export_site.py            # everything, about 7 minutes on a 4-thread laptop CPU
-    python scripts/export_site.py --guided   # only the guided page's clean figures, under a minute
+    python scripts/export_site.py --guided   # only the guided page's figures, other pairs and tables, ~1 min
 """
 from __future__ import annotations
 
@@ -214,6 +214,13 @@ def export_guided() -> dict:
     sid, seed = GUIDED_NORMAL
     out, _ = acoustic("tacotron2", texts[sid], seed=seed)
     guided = {"att_normal": save_fig(plots.attention_clean(out["att_w"].numpy()), f"g_att_{sid}_seed{seed}.png")}
+    # Step 1 draws these strips: the teacher's frame by frame, the student's all at once.
+    student, _ = acoustic("fastspeech", texts[sid], seed=None)
+    guided["mel"] = {
+        "tacotron2": save_fig(plots.mel_clean(out["feat_gen_denorm"].numpy()), f"g_mel_{sid}_tacotron2.png"),
+        "fastspeech": save_fig(plots.mel_clean(student["feat_gen_denorm"].numpy()), f"g_mel_{sid}_fastspeech.png"),
+    }
+    guided["frames"] = {"tacotron2": int(out["feat_gen"].shape[0]), "fastspeech": int(student["feat_gen"].shape[0])}
     guided["att_hard"] = []
     for seed in TEACHER_SEEDS:
         out, _ = acoustic("tacotron2", texts[GUIDED_HARD], seed=seed)
@@ -230,6 +237,29 @@ def export_guided() -> dict:
     guided["dur"] = save_fig(plots.durations_clean(td[:n][is_phone], sd[:n][is_phone]), f"g_dur_{sid}_seed{seed}.png")
     guided["dur_example"] = {"sid": sid, "seed": seed, **duration_stats(toks, td, sd)}
     return guided
+
+
+def export_pairs() -> dict | None:
+    """Whisper -> Distil-Whisper and BERT -> DistilBERT, measured by scripts/other_pairs.py."""
+    path = ROOT / "results" / "other_pairs.json"
+    if not path.exists():
+        return None
+    from other_pairs import librispeech
+
+    d = json.loads(path.read_text(encoding="utf-8"))
+    asr, mlm = d["asr"], d["mlm"]
+    rows = {r["id"]: r for r in asr["rows"]}
+    clips = {c["id"]: c for c in librispeech()}
+    show = []
+    for i, cid in enumerate(asr["show_ids"], start=1):
+        c, r = clips[cid], rows[cid]
+        sf.write(AUDIO / f"ls_{i}.mp3", c["wav"], c["sr"], format="MP3")
+        show.append({"audio": f"audio/ls_{i}.mp3", **{k: r[k] for k in (
+            "ref", "audio_s", "teacher_hyp", "student_hyp", "teacher_s", "student_s")}})
+    return {
+        "asr": {"models": asr["models"], "summary": asr["summary"], "show": show},
+        "mlm": {"models": mlm["models"], "summary": mlm["summary"], "show": mlm["show"]},
+    }
 
 
 def write_data(data: dict) -> None:
@@ -249,7 +279,8 @@ def results_html() -> str:
     from markdown_it import MarkdownIt
 
     md = MarkdownIt("commonmark").enable("table")
-    parts = [(ROOT / "results" / n).read_text(encoding="utf-8") for n in ("benchmark.md", "durations.md")]
+    names = ("benchmark.md", "durations.md", "other_pairs.md")
+    parts = [(ROOT / "results" / n).read_text(encoding="utf-8") for n in names if (ROOT / "results" / n).exists()]
     return md.render("\n\n".join(parts))
 
 
@@ -264,6 +295,8 @@ def main() -> None:
     if args.guided:
         data = read_data()
         data["guided"] = export_guided()
+        data["pairs"] = export_pairs()
+        data["results_html"] = results_html()
         write_data(data)
         print(f"Rehberli sayfa grafikleri tamam: {time.perf_counter() - t0:.0f} s", flush=True)
         return
@@ -293,6 +326,7 @@ def main() -> None:
         "temp_figs": export_temperature(),
         "results_html": results_html(),
         "guided": export_guided(),
+        "pairs": export_pairs(),
     }
     write_data(data)
     size = sum(p.stat().st_size for p in DOCS.rglob("*") if p.is_file()) / 1e6

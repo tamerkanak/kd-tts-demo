@@ -1,17 +1,29 @@
-// Guided demo: five steps, each with one claim, one action and one number.
-// Everything played or drawn here was rendered ahead of time by scripts/export_site.py (data.js).
+// Guided demo: each step has one claim, one action and one number.
+// Everything played or drawn here was rendered ahead of time (scripts/export_site.py → data.js).
 (() => {
   "use strict";
   const KD = window.KD;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const num = (x, nd = 2) => x.toFixed(nd).replace(".", ","); // Turkish decimal comma
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const pct = (x, nd = 0) => "%" + num(100 * x, nd);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const S = Object.fromEntries(KD.sentences.map((s) => [s.sid, s]));
   const MAIN = S.n2;  // "Hello everyone, today I will show you …"
   const HARD = S.h1;  // "the the the …"
 
   $$("[data-say]").forEach((el) => (el.textContent = S[el.dataset.say].text));
+
+  function pills(box, labels, onPick) {
+    box.replaceChildren(...labels.map((label, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", () => { press(box, i); onPick(i); });
+      return b;
+    }));
+  }
+  const press = (box, i) => $$("button", box).forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
 
   // ---------------------------------------------------------------- one shared player
   const player = new Audio();
@@ -33,6 +45,7 @@
     player.src = btn.dataset.src;
     player.play().catch(release);
   }
+  function playSrc(src) { release(); player.src = src; player.play().catch(() => {}); }
   player.addEventListener("timeupdate", () => {
     const row = current?.closest(".take");
     if (row && player.duration) row.style.setProperty("--p", (100 * player.currentTime / player.duration) + "%");
@@ -51,73 +64,24 @@
     return b;
   }
 
-  // A row: play button, who, optional number, optional transcript.
-  function take({ cls, src, who, sub, numHtml = "", heard = null }) {
+  // A row: play button (optional), who, optional number, optional text.
+  function take({ cls = "", src, who, sub, numHtml = "", heard = null, label = "Dinleyici duydu" }) {
     const row = document.createElement("div");
     row.className = "take " + cls;
-    row.append(playButton(src, who));
+    row.append(src ? playButton(src, who) : document.createElement("span"));
     row.insertAdjacentHTML("beforeend",
       `<div class="who">${esc(who)}${sub ? `<small>${esc(sub)}</small>` : ""}</div><div class="num">${numHtml}</div>`
-      + (heard != null ? `<p class="heard">${heard}</p>` : ""));
+      + (heard != null ? `<p class="heard" data-label="${esc(label)}">${heard}</p>` : ""));
     return row;
   }
 
-  // ---------------------------------------------------------------- step 1: speed race
-  const T = MAIN.timing.tacotron2.acoustic_s, St = MAIN.timing.fastspeech.acoustic_s;
-  const lanes = [
-    { cls: "t", name: "Öğretmen", sub: "Tacotron 2", time: T },
-    { cls: "s", name: "Öğrenci", sub: "FastSpeech", time: St },
-  ];
-  $("#race-lanes").innerHTML = lanes.map((l) => `
-    <div class="lane ${l.cls}">
-      <div class="lane-name">${l.name}<small>${l.sub}</small></div>
-      <div class="track"><div class="fill"></div><div class="runner"></div></div>
-      <div class="result"></div>
-    </div>`).join("");
-  const laneEls = $$("#race-lanes .lane");
-  const go = $("#race-go"), clock = $("#race-clock");
-  let raf = 0;
-
-  function race() {
-    cancelAnimationFrame(raf);
-    $("#race-verdict").hidden = true;
-    laneEls.forEach((el) => { el.classList.remove("done"); el.style.setProperty("--p", 0); $(".result", el).textContent = ""; });
-    go.disabled = true;
-    const t0 = performance.now();
-    const tick = (now) => {
-      const t = (now - t0) / 1000;
-      clock.textContent = num(Math.min(t, T));
-      lanes.forEach((l, i) => {
-        const el = laneEls[i];
-        el.style.setProperty("--p", Math.min(t / l.time, 1));
-        if (t >= l.time && !el.classList.contains("done")) {
-          el.classList.add("done");
-          $(".result", el).textContent = num(l.time) + " s";
-        }
-      });
-      if (t < T) { raf = requestAnimationFrame(tick); return; }
-      go.disabled = false;
-      go.textContent = "Tekrar";
-      $("#race-x").textContent = num(T / St, 1) + "×";
-      $("#race-verdict").hidden = false;
-      $("#race-live").textContent = `Öğretmen ${num(T)} saniye, öğrenci ${num(St)} saniye.`;
-    };
-    raf = requestAnimationFrame(tick);
-  }
-  go.addEventListener("click", race);
-
-  const tTot = T + MAIN.timing.tacotron2.vocoder_s, sTot = St + MAIN.timing.fastspeech.vocoder_s;
-  $("#race-note").textContent =
-    `Bu bilgisayarda ölçülen model süreleri, gerçek hızında. Sesi dalgaya çeviren ortak vocoder da sayılınca fark ${num(tTot / sTot, 1)}×.`;
-
-  // ---------------------------------------------------------------- step 2: what the listener heard
-  // Words of the transcript that are not in the longest common subsequence with the sentence are marked red.
+  // Words of a transcript that are not in its longest common subsequence with the reference are marked red.
   const norm = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
   function markHeard(ref, hyp) {
     const r = ref.split(/[\s-]+/).map(norm).filter(Boolean);
-    const parts = []; // {text, key} for every hyphen part of every word
-    hyp.split(/\s+/).filter(Boolean).forEach((word, wi) =>
-      word.split("-").forEach((text, pi) => parts.push({ text, key: norm(text), wi, first: pi === 0 })));
+    const parts = [];
+    hyp.split(/\s+/).filter(Boolean).forEach((word) =>
+      word.split("-").forEach((text, pi) => parts.push({ text, key: norm(text), first: pi === 0 })));
     const h = parts.map((p) => p.key);
     const L = Array.from({ length: r.length + 1 }, () => new Array(h.length + 1).fill(0));
     for (let i = r.length - 1; i >= 0; i--)
@@ -132,56 +96,152 @@
       return (j === 0 ? "" : p.first ? " " : "-") + t;
     }).join("");
   }
-  const wer = (r) => `%${num(100 * r.wer, 0)}<small>yanlış</small>`;
+
+  // ---------------------------------------------------------------- step 1: frame by frame vs at once
+  const G = KD.guided;
+  const T = MAIN.timing.tacotron2.acoustic_s, St = MAIN.timing.fastspeech.acoustic_s;
+  const FT = G.frames.tacotron2, FS = G.frames.fastspeech;
+  $("#mel-t").src = G.mel.tacotron2;
+  $("#mel-s").src = G.mel.fastspeech;
+  const stripT = $("#strip-t"), stripS = $("#strip-s"), drawGo = $("#draw-go");
+  const resetMeta = () => {
+    $("#meta-t").textContent = `0 / ${FT} kare`;
+    $("#meta-s").textContent = "tek adımda";
+  };
+  resetMeta();
+  let raf = 0;
+  drawGo.addEventListener("click", () => {
+    cancelAnimationFrame(raf);
+    $("#draw-verdict").hidden = true;
+    stripT.style.setProperty("--p", 0);
+    stripS.style.setProperty("--p", 0);
+    resetMeta();
+    drawGo.disabled = true;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = (now - t0) / 1000;
+      const frames = Math.min(FT, Math.floor(FT * t / T));
+      stripT.style.setProperty("--p", frames / FT);
+      $("#meta-t").textContent = `${frames} / ${FT} kare`;
+      $("#time-t").textContent = num(Math.min(t, T)) + " s";
+      if (t >= St) { stripS.style.setProperty("--p", 1); $("#meta-s").textContent = `${FS} kare, tek adımda`; }
+      $("#time-s").textContent = num(Math.min(t, St)) + " s";
+      if (t < T) { raf = requestAnimationFrame(tick); return; }
+      drawGo.disabled = false;
+      drawGo.textContent = "Tekrar";
+      $("#draw-x").textContent = num(T / St, 1) + "×";
+      $("#draw-verdict").hidden = false;
+      $("#draw-live").textContent = `Öğretmen ${num(T)} saniye, öğrenci ${num(St)} saniye.`;
+    };
+    raf = requestAnimationFrame(tick);
+  });
+  const tTot = T + MAIN.timing.tacotron2.vocoder_s, sTot = St + MAIN.timing.fastspeech.vocoder_s;
+  $("#draw-note").textContent = "Şeritler sesin resmi (mel-spektrogram). Süreler bu bilgisayarda ölçüldü ve gerçek hızında "
+    + `oynatılıyor. Resmi sese çeviren ortak parça (vocoder) da sayılınca fark ${num(tTot / sTot, 1)}×.`;
+
+  // ---------------------------------------------------------------- step 2: what the listener heard
+  const wer = (w) => `%${num(100 * w, 0)}<small>yanlış</small>`;
   const t0 = MAIN.runs.tacotron2[0], s0 = MAIN.runs.fastspeech;
   $("#s2-takes").replaceChildren(
-    take({ cls: "t", src: MAIN.audio.tacotron2[0], who: "Öğretmen", sub: "Tacotron 2", numHtml: wer(t0), heard: markHeard(MAIN.text, t0.hyp) }),
-    take({ cls: "s", src: MAIN.audio.fastspeech, who: "Öğrenci", sub: "FastSpeech", numHtml: wer(s0), heard: markHeard(MAIN.text, s0.hyp) }),
+    take({ cls: "t", src: MAIN.audio.tacotron2[0], who: "Öğretmen", sub: "Tacotron 2", numHtml: wer(t0.wer), heard: markHeard(MAIN.text, t0.hyp) }),
+    take({ cls: "s", src: MAIN.audio.fastspeech, who: "Öğrenci", sub: "FastSpeech", numHtml: wer(s0.wer), heard: markHeard(MAIN.text, s0.hyp) }),
   );
 
   // ---------------------------------------------------------------- step 3: the hard sentence
+  $("#s3-good").src = G.att_normal;
   let tryIdx = 0;
-  $("#s3-good").src = KD.guided.att_normal;
   const tries = $("#s3-tries");
-  tries.replaceChildren(...KD.seeds.map((seed, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = `Deneme ${i + 1}`;
-    b.addEventListener("click", () => { tryIdx = i; renderHard(); play($("#s3-takes .take.t .play")); });
-    return b;
-  }));
   function renderHard() {
-    $$("button", tries).forEach((b, i) => b.setAttribute("aria-pressed", String(i === tryIdx)));
     release();
     $("#s3-takes").replaceChildren(
       take({ cls: "t", src: HARD.audio.tacotron2[tryIdx], who: "Öğretmen", sub: `${tryIdx + 1}. deneme` }),
-      take({ cls: "s", src: HARD.audio.fastspeech, who: "Öğrenci", sub: "her denemede aynı" }),
+      take({ cls: "s", src: HARD.audio.fastspeech, who: "Öğrenci", sub: "her denemede aynı ses" }),
     );
-    $("#s3-bad").src = KD.guided.att_hard[tryIdx];
+    $("#s3-bad").src = G.att_hard[tryIdx];
   }
+  pills(tries, KD.seeds.map((_, i) => `Deneme ${i + 1}`), (i) => { tryIdx = i; renderHard(); play($("#s3-takes .take.t .play")); });
+  press(tries, 0);
   renderHard();
 
   // ---------------------------------------------------------------- step 4: durations
-  $("#s4-fig").src = KD.guided.dur; // a typical run: 86% agreement, the median
+  $("#s4-fig").src = G.dur; // a typical run: 86% agreement, the median over all normal runs
 
   // ---------------------------------------------------------------- step 5: speed control
   const speeds = KD.speed.runs.n2;
   const normal = speeds.find((r) => r.factor === 1.0);
-  const speedBox = $("#s5-speeds");
-  speedBox.replaceChildren(...speeds.map((r) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = num(r.factor, 1).replace(",0", "") + "×";
-    b.addEventListener("click", () => {
-      $$("button", speedBox).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      release();
-      player.src = r.audio;
-      player.play().catch(() => {});
-      $("#s5-note").textContent = `Ses ${num(r.audio_s, 1)} s (normal hızda ${num(normal.audio_s, 1)} s). Öğretmende böyle bir ayar yok.`;
-    });
-    return b;
-  }));
+  pills($("#s5-speeds"), speeds.map((r) => num(r.factor, 1).replace(",0", "") + "×"), (i) => {
+    playSrc(speeds[i].audio);
+    $("#s5-note").textContent = `Ses ${num(speeds[i].audio_s, 1)} s (normal hızda ${num(normal.audio_s, 1)} s). Öğretmende böyle bir ayar yok.`;
+  });
   $("#s5-note").textContent = "Öğrenci her sesin süresini bildiği için hız tek bir sayıyla değişiyor. Öğretmende böyle bir ayar yok.";
+
+  // ---------------------------------------------------------------- shared bits for the other pairs
+  const stat = (big, cls, text) => `<div class="stat"><b class="${cls}">${big}</b><span>${text}</span></div>`;
+  const castLine = (t, s) => `<span><i class="dot t"></i><b>Öğretmen</b> ${esc(t)}</span><span><i class="dot s"></i><b>Öğrenci</b> ${esc(s)}</span>`;
+  const P = KD.pairs;
+
+  // ---------------------------------------------------------------- step 6: Whisper → Distil-Whisper
+  if (P) {
+    const A = P.asr.summary;
+    $("#s6-cast").innerHTML = castLine(
+      `Whisper small.en · ${num(A.params_m.teacher, 0)} M parametre`,
+      `Distil-Whisper small.en · ${num(A.params_m.student, 0)} M`);
+    const clips = P.asr.show;
+    const sentence = (s) => s.charAt(0) + s.slice(1).toLowerCase();
+    function renderClip(i) {
+      const c = clips[i];
+      release();
+      $("#s6-takes").replaceChildren(
+        take({ src: c.audio, who: "Gerçek kayıt", sub: `${num(c.audio_s, 1)} s, LibriSpeech (CC BY 4.0)`, heard: esc(sentence(c.ref)), label: "Söylenen" }),
+        take({ cls: "t", who: "Öğretmen", sub: "Whisper small.en", numHtml: `${num(c.teacher_s)} s<small>sürdü</small>`, heard: markHeard(c.ref, c.teacher_hyp), label: "Yazdı" }),
+        take({ cls: "s", who: "Öğrenci", sub: "Distil-Whisper", numHtml: `${num(c.student_s)} s<small>sürdü</small>`, heard: markHeard(c.ref, c.student_hyp), label: "Yazdı" }),
+      );
+    }
+    pills($("#s6-clips"), clips.map((_, i) => `Kayıt ${i + 1}`), renderClip);
+    press($("#s6-clips"), 0);
+    renderClip(0);
+    $("#s6-stats").innerHTML =
+      stat(num(A.speedup_median, 1) + "×", "s", "Öğrenci daha hızlı (kayıt başına medyan)")
+      + stat(`${pct(A.wer.teacher.wer, 1)} → ${pct(A.wer.student.wer, 1)}`, "warn", `Yanlış yazılan kelime, öğretmen → öğrenci (${A.clips} kayıt)`)
+      + stat(`${A.decoder_layers.teacher} → ${A.decoder_layers.student}`, "", "Yazıyı üreten katman sayısı");
+    if (A.encoder_share) $("#s6-note").textContent = "Neden yalnız " + num(A.speedup_median, 1) + "×? Sesi dinleyen kısım "
+      + `(kodlayıcı) öğretmenden aynen kopyalandı ve bu bilgisayarda öğrencinin süresinin ${pct(A.encoder_share.student)} kadarı orada geçiyor. `
+      + "Kazanç yalnızca yazıyı üreten kısımdan.";
+
+    // ---------------------------------------------------------------- step 7: BERT → DistilBERT
+    const M = P.mlm.summary;
+    $("#s7-cast").innerHTML = castLine(
+      `BERT base · ${num(M.params_m.teacher, 0)} M, ${M.layers.teacher} katman`,
+      `DistilBERT · ${num(M.params_m.student, 0)} M, ${M.layers.student} katman`);
+    const sents = P.mlm.show;
+    const guess = (cls, who, sub, list) => `<div class="guess ${cls}"><h3>${who}<small>${sub}</small></h3>`
+      + list.map(([w, p]) => `<div class="g-item"><span class="g-word">${esc(w)}</span><span class="g-bar"><i style="width:${(100 * p).toFixed(1)}%"></i></span><span class="g-p">${pct(p)}</span></div>`).join("")
+      + "</div>";
+    function renderSent(i) {
+      const s = sents[i];
+      $("#s7-blank").innerHTML = esc(s.text).replace("[MASK]", "<u>?</u>");
+      $("#s7-guesses").innerHTML = guess("t", "Öğretmen", "BERT", s.teacher) + guess("s", "Öğrenci", "DistilBERT", s.student);
+    }
+    pills($("#s7-sents"), sents.map((_, i) => `Cümle ${i + 1}`), renderSent);
+    press($("#s7-sents"), 0);
+    renderSent(0);
+    $("#s7-stats").innerHTML =
+      stat(num(M.speedup_median, 1) + "×", "s", "Öğrenci daha hızlı (cümle başına medyan)")
+      + stat(pct(M.agreement), "", `Öğrenci öğretmenle aynı kelimeyi seçti (${M.sentences} kitap cümlesi)`)
+      + stat(`${pct(M.accuracy.teacher)} → ${pct(M.accuracy.student)}`, "", "Gizli kelimeyi bulma, öğretmen → öğrenci");
+    $("#s7-note").textContent = "Kitap cümlelerinde gizlenen kelime çoğu zaman nadir bir kelime; bu yüzden ikisi de az buluyor "
+      + "ve aralarında anlamlı fark yok.";
+
+    // ---------------------------------------------------------------- step 8: summary
+    const tts = { tp: KD.models.tacotron2.params_m, sp: KD.models.fastspeech.params_m };
+    $("#s8-table").innerHTML = `<thead><tr><th>Alan</th><th>Öğretmen → öğrenci</th><th>Boyut</th><th>Hız</th><th>Bedeli</th></tr></thead><tbody>
+      <tr><td>Konuşma sentezi</td><td>Tacotron 2 → FastSpeech</td><td>${num(tts.tp, 0)} M → ${num(tts.sp, 0)} M</td><td><b>${num(T / St, 1)}×</b></td><td>Robotik tını</td></tr>
+      <tr><td>Konuşma tanıma</td><td>Whisper → Distil-Whisper</td><td>${num(A.params_m.teacher, 0)} M → ${num(A.params_m.student, 0)} M</td><td><b>${num(A.speedup_median, 1)}×</b></td><td>Yanlış kelime ${pct(A.wer.teacher.wer, 1)} → ${pct(A.wer.student.wer, 1)}</td></tr>
+      <tr><td>Metin</td><td>BERT → DistilBERT</td><td>${num(M.params_m.teacher, 0)} M → ${num(M.params_m.student, 0)} M</td><td><b>${num(M.speedup_median, 1)}×</b></td><td>Makaleye göre başarının %3'ü</td></tr>
+    </tbody>`;
+    $("#s8-note").textContent = "Hızlar bu bilgisayarın işlemcisinde ölçüldü. Konuşma sentezinde öğrenci öğretmenden büyük: "
+      + "hız küçülmekten değil, sesi tek seferde üretmekten geliyor. DistilBERT'in bedeli: Sanh vd. (2019), GLUE.";
+  }
 
   $("#results").innerHTML = KD.results_html;
 

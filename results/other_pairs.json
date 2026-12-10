@@ -1,0 +1,1751 @@
+{
+ "meta": {
+  "date": "2026-12-11",
+  "cpu": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+  "torch": "2.11.0+cpu",
+  "wall_s": 513.4
+ },
+ "asr": {
+  "models": {
+   "teacher": "openai/whisper-small.en",
+   "student": "distil-whisper/distil-small.en"
+  },
+  "summary": {
+   "params_m": {
+    "teacher": 241.7,
+    "student": 166.1
+   },
+   "decoder_layers": {
+    "teacher": 12,
+    "student": 4
+   },
+   "encoder_layers": {
+    "teacher": 12,
+    "student": 12
+   },
+   "encoder_share": {
+    "teacher": 0.625,
+    "student": 0.747
+   },
+   "median_s": {
+    "teacher": 3.1854,
+    "student": 2.7817
+   },
+   "speedup_median": 1.2184991561355123,
+   "total_s": {
+    "teacher": 258.9017,
+    "student": 209.8568
+   },
+   "wer": {
+    "teacher": {
+     "wer": 0.0504704875962361,
+     "lo": 0.03390942307050619,
+     "hi": 0.06972887992406264
+    },
+    "student": {
+     "wer": 0.06073567151411463,
+     "lo": 0.04151584932623797,
+     "hi": 0.08208500787537681
+    }
+   },
+   "clips": 73,
+   "audio_total_s": 481.0,
+   "normalizer": "transformers EnglishTextNormalizer (Whisper)"
+  },
+  "rows": [
+   {
+    "id": "1272-128104-0000",
+    "audio_s": 5.855,
+    "ref": "MISTER QUILTER IS THE APOSTLE OF THE MIDDLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL",
+    "words": 17,
+    "teacher_hyp": "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+    "student_hyp": "Mr. Quilter is the Apostle of the Middle Classes, and we are glad to welcome his Gospel.",
+    "teacher_s": 4.5457,
+    "student_s": 3.2991,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-128104-0001",
+    "audio_s": 4.815,
+    "ref": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER",
+    "words": 11,
+    "teacher_hyp": "Nor is Mr. Quilter's manner less interesting than his matter.",
+    "student_hyp": "Nor is Mr. Quilter's manner less interesting than his matter.",
+    "teacher_s": 3.5679,
+    "student_s": 3.1924,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-128104-0002",
+    "audio_s": 12.485,
+    "ref": "HE TELLS US THAT AT THIS FESTIVE SEASON OF THE YEAR WITH CHRISTMAS AND ROAST BEEF LOOMING BEFORE US SIMILES DRAWN FROM EATING AND ITS RESULTS OCCUR MOST READILY TO THE MIND",
+    "words": 32,
+    "teacher_hyp": "He tells us that at this festive season of the year, with Christmas and roast beef looming before us, similes drawn from eating and its results occur most readily to the mind.",
+    "student_hyp": "He tells us that at this festive season of the year, with Christmas and roast beef looming before us, similes drawn from eating and its results occur most readily to the mine.",
+    "teacher_s": 4.762,
+    "student_s": 3.297,
+    "teacher_errors": 0,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-128104-0003",
+    "audio_s": 9.9,
+    "ref": "HE HAS GRAVE DOUBTS WHETHER SIR FREDERICK LEIGHTON'S WORK IS REALLY GREEK AFTER ALL AND CAN DISCOVER IN IT BUT LITTLE OF ROCKY ITHACA",
+    "words": 25,
+    "teacher_hyp": "He has grave doubts whether Sir Frederick Layton's work is really Greek after all, and can discover in it but little of rocky Ithaca.",
+    "student_hyp": "He has grave doubts whether Sir Frederick Layton's work is really Greek after all, and can discover in it but little of Rocky Ithaca.",
+    "teacher_s": 4.7865,
+    "student_s": 2.9944,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-128104-0004",
+    "audio_s": 29.4,
+    "ref": "LINNELL'S PICTURES ARE A SORT OF UP GUARDS AND AT EM PAINTINGS AND MASON'S EXQUISITE IDYLLS ARE AS NATIONAL AS A JINGO POEM MISTER BIRKET FOSTER'S LANDSCAPES SMILE AT ONE MUCH IN THE SAME WAY THAT MISTER CARKER USED TO FLASH HIS TEETH AND MISTER JOHN COLLIER GIVES HIS SITTER A CHEERFUL SLAP ON THE BACK BEFORE HE SAYS LIKE A SHAMPOOER IN A TURKISH BATH NEXT MAN",
+    "words": 71,
+    "teacher_hyp": "Lenell's pictures are a sort of up-guards-an-atom paintings, and Mason's exquisite ittles are as national as a jingo poem. Mr. Birkett fosters landscapes, smile at one much in the same way that Mr. Karker used to flash his teeth. And Mr. John Collier gives his sitter a cheerful slap on the back, before he says, like a shampooer in a Turkish bath, Next man!",
+    "student_hyp": "Linnell's pictures are a sort of up-guards-and-atham paintings, and Mason's exquisite idols are as national as a jingo poem. Mr. Burkett fosters landscapes smile at one much in the same way that Mr. Karker used to flash his teeth. And Mr. John Kalyar gives his sitter a cheerful slap in the back, before he says, like a shampoo and a Turkish bath, next man...",
+    "teacher_s": 9.8248,
+    "student_s": 5.7127,
+    "teacher_errors": 9,
+    "student_errors": 12
+   },
+   {
+    "id": "1272-128104-0005",
+    "audio_s": 9.01,
+    "ref": "IT IS OBVIOUSLY UNNECESSARY FOR US TO POINT OUT HOW LUMINOUS THESE CRITICISMS ARE HOW DELICATE IN EXPRESSION",
+    "words": 18,
+    "teacher_hyp": "It is obviously unnecessary for us to point out how luminous these criticisms are, how delicate an expression.",
+    "student_hyp": "It is obviously unnecessary for us to point out how luminous these criticisms are, how delicate in expression.",
+    "teacher_s": 4.1512,
+    "student_s": 3.3028,
+    "teacher_errors": 1,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-128104-0006",
+    "audio_s": 5.64,
+    "ref": "ON THE GENERAL PRINCIPLES OF ART MISTER QUILTER WRITES WITH EQUAL LUCIDITY",
+    "words": 12,
+    "teacher_hyp": "On the general principles of art, Mr. Quilter writes with equal lucidity.",
+    "student_hyp": "On the general principles of art, Mr. Quilter writes with equal lucidity.",
+    "teacher_s": 4.3268,
+    "student_s": 3.5958,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-128104-0007",
+    "audio_s": 9.24,
+    "ref": "PAINTING HE TELLS US IS OF A DIFFERENT QUALITY TO MATHEMATICS AND FINISH IN ART IS ADDING MORE FACT",
+    "words": 19,
+    "teacher_hyp": "Painting, he tells us, is of a different quality to mathematics, and finish in art is adding more factor.",
+    "student_hyp": "Painting, he tells us, is of a different quality to mathematics, and finish in art is adding more factor.",
+    "teacher_s": 4.5635,
+    "student_s": 3.8455,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-128104-0008",
+    "audio_s": 5.12,
+    "ref": "AS FOR ETCHINGS THEY ARE OF TWO KINDS BRITISH AND FOREIGN",
+    "words": 11,
+    "teacher_hyp": "As for etchings, they are of two kinds, British and foreign.",
+    "student_hyp": "As for etchings, they are of two kinds, British and foreign.",
+    "teacher_s": 3.916,
+    "student_s": 3.1192,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-128104-0009",
+    "audio_s": 18.29,
+    "ref": "HE LAMENTS MOST BITTERLY THE DIVORCE THAT HAS BEEN MADE BETWEEN DECORATIVE ART AND WHAT WE USUALLY CALL PICTURES MAKES THE CUSTOMARY APPEAL TO THE LAST JUDGMENT AND REMINDS US THAT IN THE GREAT DAYS OF ART MICHAEL ANGELO WAS THE FURNISHING UPHOLSTERER",
+    "words": 43,
+    "teacher_hyp": "He laments most bitterly the divorce that has been made between decorative art and what we usually call pictures, makes a customary appeal to the Last Judgment, and reminds us that in the great days of art Michelangelo was the furnishing upholsterer.",
+    "student_hyp": "He laments most bitterly the divorce that has been made between decorative art and what we usually call pictures, makes a customary appeal to the last judgment, and reminds us that in the great days of art Michelangelo was the furnishing upholsterer.",
+    "teacher_s": 5.9758,
+    "student_s": 4.243,
+    "teacher_errors": 3,
+    "student_errors": 3
+   },
+   {
+    "id": "1272-128104-0010",
+    "audio_s": 5.6,
+    "ref": "NEAR THE FIRE AND THE ORNAMENTS FRED BROUGHT HOME FROM INDIA ON THE MANTEL BOARD",
+    "words": 15,
+    "teacher_hyp": "near the fire, and the ornaments Fred brought home from India on the mental board.",
+    "student_hyp": "near the fire, and the ornaments Fred brought home from India on the mental board.",
+    "teacher_s": 3.9754,
+    "student_s": 3.3049,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-128104-0011",
+    "audio_s": 15.115,
+    "ref": "IN FACT HE IS QUITE SEVERE ON MISTER RUSKIN FOR NOT RECOGNISING THAT A PICTURE SHOULD DENOTE THE FRAILTY OF MAN AND REMARKS WITH PLEASING COURTESY AND FELICITOUS GRACE THAT MANY PHASES OF FEELING",
+    "words": 34,
+    "teacher_hyp": "In fact, he is quite severe on Mr. Ruskin for not recognizing that a picture should denote the frailty of man, and remarks with pleasing courtesy and felicitous grace that, many phases of feeling",
+    "student_hyp": "In fact, he is quite severe on Mr. Ruskin for not recognizing that a picture should denote the frailty of man, and remarks with pleasing courtesy and felicitous grace that many phases of feeling",
+    "teacher_s": 5.3001,
+    "student_s": 4.1466,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-128104-0012",
+    "audio_s": 5.38,
+    "ref": "ONLY UNFORTUNATELY HIS OWN WORK NEVER DOES GET GOOD",
+    "words": 9,
+    "teacher_hyp": "Only, unfortunately, his own work never does get good.",
+    "student_hyp": "Only, unfortunately, his own work never does get good.",
+    "teacher_s": 3.6157,
+    "student_s": 3.4805,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-128104-0013",
+    "audio_s": 7.1,
+    "ref": "MISTER QUILTER HAS MISSED HIS CHANCE FOR HE HAS FAILED EVEN TO MAKE HIMSELF THE TUPPER OF PAINTING",
+    "words": 18,
+    "teacher_hyp": "Mr. Quilter has missed his chance, for he has failed even to make himself the tipper of painting.",
+    "student_hyp": "Mr. Quilter has missed his chance, for he has failed even to make himself the tupper of painting.",
+    "teacher_s": 4.6103,
+    "student_s": 3.5431,
+    "teacher_errors": 1,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-128104-0014",
+    "audio_s": 2.245,
+    "ref": "BY HARRY QUILTER M A",
+    "words": 5,
+    "teacher_hyp": "by Harry Quilter, M.A.",
+    "student_hyp": "by Harry Quilter M.A.",
+    "teacher_s": 4.0165,
+    "student_s": 2.995,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0000",
+    "audio_s": 10.885,
+    "ref": "BECAUSE YOU WERE SLEEPING INSTEAD OF CONQUERING THE LOVELY ROSE PRINCESS HAS BECOME A FIDDLE WITHOUT A BOW WHILE POOR SHAGGY SITS THERE A COOING DOVE",
+    "words": 26,
+    "teacher_hyp": "Because you are sleeping instead of conquering, the lovely rose princess has become a fiddle without a bow, while poor Shaggy sits there, a cooing dove.",
+    "student_hyp": "Because you are sleeping instead of conquering, the lovely rose princess has become a fiddle without a bow, while poor Shaggy sits there, a cooing dove.",
+    "teacher_s": 5.2282,
+    "student_s": 4.0545,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-135031-0001",
+    "audio_s": 11.13,
+    "ref": "HE HAS GONE AND GONE FOR GOOD ANSWERED POLYCHROME WHO HAD MANAGED TO SQUEEZE INTO THE ROOM BESIDE THE DRAGON AND HAD WITNESSED THE OCCURRENCES WITH MUCH INTEREST",
+    "words": 28,
+    "teacher_hyp": "He has gone, and gone for good,\" answered Polychrome, who had managed to squeeze into the room beside the dragon and had witnessed the occurrences with much interest.",
+    "student_hyp": "\"'He has gone, and gone for good,' answered Polychrome, who had managed to squeeze into the room beside the dragon, and had witnessed the occurrences with much interest.",
+    "teacher_s": 5.2468,
+    "student_s": 4.2089,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0002",
+    "audio_s": 11.475,
+    "ref": "I HAVE REMAINED A PRISONER ONLY BECAUSE I WISHED TO BE ONE AND WITH THIS HE STEPPED FORWARD AND BURST THE STOUT CHAINS AS EASILY AS IF THEY HAD BEEN THREADS",
+    "words": 31,
+    "teacher_hyp": "I have remained a prisoner only because I wished to be one.\" And with this he stepped forward and burst the stout chains as easily as if they had been threads.",
+    "student_hyp": "I have remained a prisoner only because I wished to be one.\" And with this he stepped forward and burst the stout chains as easily as if they had been threads.",
+    "teacher_s": 5.294,
+    "student_s": 4.0996,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0003",
+    "audio_s": 4.755,
+    "ref": "THE LITTLE GIRL HAD BEEN ASLEEP BUT SHE HEARD THE RAPS AND OPENED THE DOOR",
+    "words": 15,
+    "teacher_hyp": "The little girl had been asleep, but she heard the raps and opened the door.",
+    "student_hyp": "The little girl had been asleep, but she heard the wraps and opened the door.",
+    "teacher_s": 4.3443,
+    "student_s": 3.7561,
+    "teacher_errors": 0,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-135031-0004",
+    "audio_s": 4.225,
+    "ref": "THE KING HAS FLED IN DISGRACE AND YOUR FRIENDS ARE ASKING FOR YOU",
+    "words": 13,
+    "teacher_hyp": "The king is flood and disgrace and your friends are asking for you.",
+    "student_hyp": "The king is flood of disgrace and your friends are asking for you.",
+    "teacher_s": 3.9304,
+    "student_s": 3.1448,
+    "teacher_errors": 3,
+    "student_errors": 3
+   },
+   {
+    "id": "1272-135031-0005",
+    "audio_s": 4.625,
+    "ref": "I BEGGED RUGGEDO LONG AGO TO SEND HIM AWAY BUT HE WOULD NOT DO SO",
+    "words": 15,
+    "teacher_hyp": "I begged Ruggedo long ago to send him away, but he would not do so.",
+    "student_hyp": "I begged Rugado long ago to send him away, but he would not do so.",
+    "teacher_s": 4.1378,
+    "student_s": 3.5122,
+    "teacher_errors": 0,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-135031-0006",
+    "audio_s": 4.09,
+    "ref": "I ALSO OFFERED TO HELP YOUR BROTHER TO ESCAPE BUT HE WOULD NOT GO",
+    "words": 14,
+    "teacher_hyp": "I also offered to help your brother to escape, but he would not go.",
+    "student_hyp": "I also offered to help your brother to escape, but he would not go.",
+    "teacher_s": 4.2854,
+    "student_s": 3.2586,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0007",
+    "audio_s": 4.055,
+    "ref": "HE EATS AND SLEEPS VERY STEADILY REPLIED THE NEW KING",
+    "words": 10,
+    "teacher_hyp": "He eats and sleeps very steadily, replied the new king.",
+    "student_hyp": "He eats and sleeps very steadily, replied the new king.",
+    "teacher_s": 3.6562,
+    "student_s": 3.1112,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0008",
+    "audio_s": 3.67,
+    "ref": "I HOPE HE DOESN'T WORK TOO HARD SAID SHAGGY",
+    "words": 10,
+    "teacher_hyp": "I hope he doesn't work too hard, said Shaggy.",
+    "student_hyp": "I hope he doesn't work too hard,\" said Shaggy.",
+    "teacher_s": 3.7883,
+    "student_s": 3.1039,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0009",
+    "audio_s": 1.91,
+    "ref": "HE DOESN'T WORK AT ALL",
+    "words": 6,
+    "teacher_hyp": "He doesn't work at all.",
+    "student_hyp": "He doesn't work at all.",
+    "teacher_s": 3.366,
+    "student_s": 3.2919,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0010",
+    "audio_s": 8.995,
+    "ref": "IN FACT THERE IS NOTHING HE CAN DO IN THESE DOMINIONS AS WELL AS OUR NOMES WHOSE NUMBERS ARE SO GREAT THAT IT WORRIES US TO KEEP THEM ALL BUSY",
+    "words": 30,
+    "teacher_hyp": "In fact, there is nothing he can do in these dominions as well as our gnomes, whose numbers are so great that it worries us to keep them all busy.",
+    "student_hyp": "In fact, there is nothing he can do in these dominions as well as our gnomes, whose numbers are so great that it worries us to keep them all busy.",
+    "teacher_s": 4.4089,
+    "student_s": 3.4515,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-135031-0011",
+    "audio_s": 3.18,
+    "ref": "NOT EXACTLY RETURNED KALIKO",
+    "words": 4,
+    "teacher_hyp": "Not exactly, we've turned Calico.",
+    "student_hyp": "Not exactly, we've turned calico.",
+    "teacher_s": 2.8526,
+    "student_s": 2.6462,
+    "teacher_errors": 4,
+    "student_errors": 4
+   },
+   {
+    "id": "1272-135031-0012",
+    "audio_s": 2.04,
+    "ref": "WHERE IS MY BROTHER NOW",
+    "words": 5,
+    "teacher_hyp": "Where is my brother now?",
+    "student_hyp": "Where is my brother now?",
+    "teacher_s": 2.8348,
+    "student_s": 2.6267,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0013",
+    "audio_s": 3.7,
+    "ref": "INQUIRED SHAGGY IN THE METAL FOREST",
+    "words": 6,
+    "teacher_hyp": "inquired Shaggy, in the metal forest.",
+    "student_hyp": "inquired Shaggy in the metal forest.",
+    "teacher_s": 2.9738,
+    "student_s": 2.5289,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0014",
+    "audio_s": 1.74,
+    "ref": "WHERE IS THAT",
+    "words": 3,
+    "teacher_hyp": "Where is that?",
+    "student_hyp": "Where is that?",
+    "teacher_s": 2.7327,
+    "student_s": 2.5006,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0015",
+    "audio_s": 7.375,
+    "ref": "THE METAL FOREST IS IN THE GREAT DOMED CAVERN THE LARGEST IN ALL OUR DOMINIONS REPLIED KALIKO",
+    "words": 17,
+    "teacher_hyp": "The metal forest is in the great domed cavern, the largest in all our dominions,\" replied Calico.",
+    "student_hyp": "The metal forest is in the great domed cavern, the largest in all our dominions,\" replied Calico.",
+    "teacher_s": 3.5456,
+    "student_s": 2.8904,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-135031-0016",
+    "audio_s": 2.28,
+    "ref": "KALIKO HESITATED",
+    "words": 2,
+    "teacher_hyp": "Calico hesitated.",
+    "student_hyp": "Calico hesitated.",
+    "teacher_s": 2.7053,
+    "student_s": 2.4799,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-135031-0017",
+    "audio_s": 6.86,
+    "ref": "HOWEVER IF WE LOOK SHARP WE MAY BE ABLE TO DISCOVER ONE OF THESE SECRET WAYS",
+    "words": 16,
+    "teacher_hyp": "However, if we look sharp, we may be able to discover one of these secret ways.",
+    "student_hyp": "However, if we look sharp, we may be able to discover one of these secret ways.",
+    "teacher_s": 3.3908,
+    "student_s": 2.8213,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0018",
+    "audio_s": 2.445,
+    "ref": "OH NO I'M QUITE SURE HE DIDN'T",
+    "words": 9,
+    "teacher_hyp": "Oh no, I'm quite sure he didn't.",
+    "student_hyp": "Oh no, I'm quite sure he didn't.",
+    "teacher_s": 3.1393,
+    "student_s": 2.644,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0019",
+    "audio_s": 3.525,
+    "ref": "THAT'S FUNNY REMARKED BETSY THOUGHTFULLY",
+    "words": 6,
+    "teacher_hyp": "That's funny,\" remarked Betsi thoughtfully.",
+    "student_hyp": "That's funny, remarked Bitzy thoughtfully.",
+    "teacher_s": 3.0039,
+    "student_s": 2.7042,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-135031-0020",
+    "audio_s": 4.65,
+    "ref": "I DON'T BELIEVE ANN KNEW ANY MAGIC OR SHE'D HAVE WORKED IT BEFORE",
+    "words": 15,
+    "teacher_hyp": "I don't believe Anne knew any magic or she'd have worked it before.",
+    "student_hyp": "I don't believe Anne knew any magic or she'd have worked it before.",
+    "teacher_s": 3.3634,
+    "student_s": 2.6882,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-135031-0021",
+    "audio_s": 2.595,
+    "ref": "I DO NOT KNOW CONFESSED SHAGGY",
+    "words": 6,
+    "teacher_hyp": "I do not know, confessed Shaggy.",
+    "student_hyp": "I do not know, confessed Shaggy.",
+    "teacher_s": 3.0017,
+    "student_s": 2.5898,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-135031-0022",
+    "audio_s": 2.695,
+    "ref": "TRUE AGREED KALIKO",
+    "words": 3,
+    "teacher_hyp": "True, agreed Calico.",
+    "student_hyp": "True, agreed Calico.",
+    "teacher_s": 2.8297,
+    "student_s": 2.4423,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-135031-0023",
+    "audio_s": 7.52,
+    "ref": "KALIKO WENT TO THE BIG GONG AND POUNDED ON IT JUST AS RUGGEDO USED TO DO BUT NO ONE ANSWERED THE SUMMONS",
+    "words": 22,
+    "teacher_hyp": "Calico went to the Big Gong and pounded on it, just as Vergado used to do, but no one answered the summons.",
+    "student_hyp": "Calico went to the big gong and pounded on it just as Vurgado used to do, but no one answered the summons.",
+    "teacher_s": 3.7696,
+    "student_s": 3.088,
+    "teacher_errors": 2,
+    "student_errors": 2
+   },
+   {
+    "id": "1272-135031-0024",
+    "audio_s": 14.47,
+    "ref": "HAVING RETURNED TO THE ROYAL CAVERN KALIKO FIRST POUNDED THE GONG AND THEN SAT IN THE THRONE WEARING RUGGEDO'S DISCARDED RUBY CROWN AND HOLDING IN HIS HAND THE SCEPTRE WHICH RUGGEDO HAD SO OFTEN THROWN AT HIS HEAD",
+    "words": 39,
+    "teacher_hyp": "Having returned to the royal cavern, Calico first pounded the gong and then sat in the throne, wearing ruggedos discarded ruby crown and holding in his hand the scepter which ruggedo had so often thrown at his head.",
+    "student_hyp": "Having returned to the royal cavern, Calico first pounded the gong and then sat in the throne, wearing Rugato's discarded ruby crown and holding in his hand the scepter which Rugato had so often thrown at his head.",
+    "teacher_s": 4.6773,
+    "student_s": 3.7164,
+    "teacher_errors": 3,
+    "student_errors": 3
+   },
+   {
+    "id": "1272-141231-0000",
+    "audio_s": 4.65,
+    "ref": "A MAN SAID TO THE UNIVERSE SIR I EXIST",
+    "words": 9,
+    "teacher_hyp": "A man said to the universe, Sir, I exist.",
+    "student_hyp": "A man said to the universe, Sir, I exist.",
+    "teacher_s": 3.1227,
+    "student_s": 2.7817,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0001",
+    "audio_s": 6.535,
+    "ref": "SWEAT COVERED BRION'S BODY TRICKLING INTO THE TIGHT LOINCLOTH THAT WAS THE ONLY GARMENT HE WORE",
+    "words": 17,
+    "teacher_hyp": "Sweat-covered Brion's body, trickling into the tight-loin cloth that was the only garment he wore.",
+    "student_hyp": "Sweat-covered Brienne's body, trickling into the tight-loin cloth that was the only garment he wore.",
+    "teacher_s": 4.435,
+    "student_s": 3.3633,
+    "teacher_errors": 2,
+    "student_errors": 3
+   },
+   {
+    "id": "1272-141231-0002",
+    "audio_s": 13.335,
+    "ref": "THE CUT ON HIS CHEST STILL DRIPPING BLOOD THE ACHE OF HIS OVERSTRAINED EYES EVEN THE SOARING ARENA AROUND HIM WITH THE THOUSANDS OF SPECTATORS WERE TRIVIALITIES NOT WORTH THINKING ABOUT",
+    "words": 31,
+    "teacher_hyp": "The cut on his chest, still dripping blood. The ache of his overstrained eyes. Even the soaring arena around him with the thousands of spectators, retrievalities not worth thinking about.",
+    "student_hyp": "The cut on his chest still dripping blood. The ache of his overstrained eyes. Even the soaring arena around him with the thousands of spectators. Retriviality is not worth thinking about.",
+    "teacher_s": 3.6898,
+    "student_s": 2.8942,
+    "teacher_errors": 2,
+    "student_errors": 2
+   },
+   {
+    "id": "1272-141231-0003",
+    "audio_s": 5.42,
+    "ref": "HIS INSTANT OF PANIC WAS FOLLOWED BY A SMALL SHARP BLOW HIGH ON HIS CHEST",
+    "words": 15,
+    "teacher_hyp": "His instant panic was followed by a small sharp blow high on his chest.",
+    "student_hyp": "His instant panic was followed by a small sharp blow high on his chest.",
+    "teacher_s": 2.8076,
+    "student_s": 2.2745,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0004",
+    "audio_s": 5.09,
+    "ref": "ONE MINUTE A VOICE SAID AND THE TIME BUZZER SOUNDED",
+    "words": 10,
+    "teacher_hyp": "One minute,\" a voice said, and a time buzzer sounded.",
+    "student_hyp": "One minute, a voice said, and a time buzzer sounded.",
+    "teacher_s": 2.3696,
+    "student_s": 2.1795,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0005",
+    "audio_s": 5.81,
+    "ref": "A MINUTE IS NOT A VERY LARGE MEASURE OF TIME AND HIS BODY NEEDED EVERY FRACTION OF IT",
+    "words": 18,
+    "teacher_hyp": "A minute is not a very large measure of time, and his body needed every fraction of it.",
+    "student_hyp": "A minute is not a very large measure of time, and his body needed every fraction of it.",
+    "teacher_s": 2.6217,
+    "student_s": 2.2796,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0006",
+    "audio_s": 4.93,
+    "ref": "THE BUZZER'S WHIRR TRIGGERED HIS MUSCLES INTO COMPLETE RELAXATION",
+    "words": 10,
+    "teacher_hyp": "The buzzers were triggered as muscles and complete relaxation",
+    "student_hyp": "The buzzers were triggered as muscles into complete relaxation.",
+    "teacher_s": 2.2371,
+    "student_s": 1.9949,
+    "teacher_errors": 5,
+    "student_errors": 4
+   },
+   {
+    "id": "1272-141231-0007",
+    "audio_s": 4.735,
+    "ref": "ONLY HIS HEART AND LUNGS WORKED ON AT A STRONG MEASURED RATE",
+    "words": 12,
+    "teacher_hyp": "Only his heart and lungs worked on at a strong measured rate.",
+    "student_hyp": "Only his heart and lungs worked on at a strong measured rate.",
+    "teacher_s": 2.4493,
+    "student_s": 2.1328,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0008",
+    "audio_s": 4.595,
+    "ref": "HE WAS IN REVERIE SLIDING ALONG THE BORDERS OF CONSCIOUSNESS",
+    "words": 10,
+    "teacher_hyp": "He was in reverie, sliding along the borders of consciousness.",
+    "student_hyp": "He was in reverie, sliding along the borders of consciousness.",
+    "teacher_s": 3.1854,
+    "student_s": 2.8938,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0009",
+    "audio_s": 8.62,
+    "ref": "THE CONTESTANTS IN THE TWENTIES NEEDED UNDISTURBED REST THEREFORE NIGHTS IN THE DORMITORIES WERE AS QUIET AS DEATH",
+    "words": 18,
+    "teacher_hyp": "The contestants in the twenties needed undisturbed rest. Therefore, nights in the dormitories were as quiet as death.",
+    "student_hyp": "The contestants in the twenties needed undisturbed rest. Therefore nights in the dormitories were as quiet as death.",
+    "teacher_s": 3.7862,
+    "student_s": 3.063,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0010",
+    "audio_s": 10.76,
+    "ref": "PARTICULARLY SO ON THIS LAST NIGHT WHEN ONLY TWO OF THE LITTLE CUBICLES WERE OCCUPIED THE THOUSANDS OF OTHERS STANDING WITH DARK EMPTY DOORS",
+    "words": 24,
+    "teacher_hyp": "Particularly so on this last night, when only two of the little cubicles were occupied, the thousands of others standing with dark, empty doors.",
+    "student_hyp": "Particularly so on this last night, when only two of the little cubicles were occupied, the thousands of others standing with dark empty doors.",
+    "teacher_s": 3.9687,
+    "student_s": 3.2127,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0011",
+    "audio_s": 5.015,
+    "ref": "THE OTHER VOICE SNAPPED WITH A HARSH URGENCY CLEARLY USED TO COMMAND",
+    "words": 12,
+    "teacher_hyp": "The other voice snapped with a harsh urgency, clearly used to command.",
+    "student_hyp": "The other voice snapped with a harsh urgency clearly used to command.",
+    "teacher_s": 3.3354,
+    "student_s": 2.8005,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0012",
+    "audio_s": 7.74,
+    "ref": "I'M HERE BECAUSE THE MATTER IS OF UTMOST IMPORTANCE AND BRANDD IS THE ONE I MUST SEE NOW STAND ASIDE",
+    "words": 21,
+    "teacher_hyp": "I'm here because the matter is of utmost importance, and brand is the one I must see. Now stand aside.\"",
+    "student_hyp": "I'm here because the matter is of utmost importance, and brand is the one I must see. Now stand aside.",
+    "teacher_s": 2.9251,
+    "student_s": 2.4569,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0013",
+    "audio_s": 1.64,
+    "ref": "THE TWENTIES",
+    "words": 2,
+    "teacher_hyp": "The twenties",
+    "student_hyp": "the 20s.",
+    "teacher_s": 2.0208,
+    "student_s": 1.838,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0014",
+    "audio_s": 7.305,
+    "ref": "HE MUST HAVE DRAWN HIS GUN BECAUSE THE INTRUDER SAID QUICKLY PUT THAT AWAY YOU'RE BEING A FOOL OUT",
+    "words": 20,
+    "teacher_hyp": "He must have drawn his gun, because the intruder said quickly, put that away, you're being a fool! Out!",
+    "student_hyp": "He must have drawn his gun because the intruder said quickly, But that away, you're being a fool. Out.",
+    "teacher_s": 3.0044,
+    "student_s": 2.4247,
+    "teacher_errors": 0,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0015",
+    "audio_s": 5.68,
+    "ref": "THERE WAS SILENCE THEN AND STILL WONDERING BRION WAS ONCE MORE ASLEEP",
+    "words": 12,
+    "teacher_hyp": "There was silence then, and, still wondering, Brienne was once more asleep.",
+    "student_hyp": "There was silence then, and, still wondering, Brienne was once more asleep.",
+    "teacher_s": 2.7698,
+    "student_s": 2.3646,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0016",
+    "audio_s": 1.85,
+    "ref": "TEN SECONDS",
+    "words": 2,
+    "teacher_hyp": "10 seconds.",
+    "student_hyp": "10 seconds.",
+    "teacher_s": 2.2264,
+    "student_s": 1.925,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0017",
+    "audio_s": 3.735,
+    "ref": "HE ASKED THE HANDLER WHO WAS KNEADING HIS ACHING MUSCLES",
+    "words": 10,
+    "teacher_hyp": "He asked the handler who was kneading his aching muscles.",
+    "student_hyp": "He asked the handler who was needing his aching muscles.",
+    "teacher_s": 2.3825,
+    "student_s": 2.0603,
+    "teacher_errors": 0,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0018",
+    "audio_s": 6.0,
+    "ref": "A RED HAIRED MOUNTAIN OF A MAN WITH AN APPARENTLY INEXHAUSTIBLE STORE OF ENERGY",
+    "words": 14,
+    "teacher_hyp": "A red-haired mountain of a man with an apparently inexhaustible store of energy.",
+    "student_hyp": "A red-haired mountain of a man with an apparently inexhaustible store of energy.",
+    "teacher_s": 2.7006,
+    "student_s": 2.4031,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0019",
+    "audio_s": 4.7,
+    "ref": "THERE COULD BE LITTLE ART IN THIS LAST AND FINAL ROUND OF FENCING",
+    "words": 13,
+    "teacher_hyp": "There could be little art in this last and final round of fencing.",
+    "student_hyp": "There could be a little art in this last and final round of fencing.",
+    "teacher_s": 2.5402,
+    "student_s": 2.1143,
+    "teacher_errors": 0,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0020",
+    "audio_s": 4.32,
+    "ref": "JUST THRUST AND PARRY AND VICTORY TO THE STRONGER",
+    "words": 9,
+    "teacher_hyp": "Just thrust and parry and victory to the stronger.",
+    "student_hyp": "Just thrust and parry and victory to the stronger.",
+    "teacher_s": 2.421,
+    "student_s": 2.0714,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0021",
+    "audio_s": 4.65,
+    "ref": "EVERY MAN WHO ENTERED THE TWENTIES HAD HIS OWN TRAINING TRICKS",
+    "words": 11,
+    "teacher_hyp": "Every man who entered the twenties had his own training tricks.",
+    "student_hyp": "Every man who entered the 20s had his own training tricks.",
+    "teacher_s": 2.6738,
+    "student_s": 2.1491,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0022",
+    "audio_s": 8.35,
+    "ref": "THERE APPEARED TO BE AN IMMEDIATE ASSOCIATION WITH THE DEATH TRAUMA AS IF THE TWO WERE INEXTRICABLY LINKED INTO ONE",
+    "words": 20,
+    "teacher_hyp": "There appeared to be an immediate association with the death-trauma as if the two were inextricably linked into one.",
+    "student_hyp": "There appeared to be an immediate association with the death trauma, as if the two were inextricably linked into one.",
+    "teacher_s": 2.8879,
+    "student_s": 2.2437,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0023",
+    "audio_s": 8.66,
+    "ref": "THE STRENGTH THAT ENABLES SOMEONE IN A TRANCE TO HOLD HIS BODY STIFF AND UNSUPPORTED EXCEPT AT TWO POINTS THE HEAD AND HEELS",
+    "words": 23,
+    "teacher_hyp": "The strength that enables someone in a trance to hold his body stiff and unsupported except at two points, the head and heels.",
+    "student_hyp": "The strength that enables someone in a trance to hold his body stiff and unsupported except at two points, the head and heals.",
+    "teacher_s": 2.971,
+    "student_s": 2.2547,
+    "teacher_errors": 0,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0024",
+    "audio_s": 3.64,
+    "ref": "THIS IS PHYSICALLY IMPOSSIBLE WHEN CONSCIOUS",
+    "words": 6,
+    "teacher_hyp": "This is physically impossible when conscious.",
+    "student_hyp": "This is physically impossible when conscious.",
+    "teacher_s": 2.2123,
+    "student_s": 1.8951,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0025",
+    "audio_s": 8.725,
+    "ref": "OTHERS HAD DIED BEFORE DURING THE TWENTIES AND DEATH DURING THE LAST ROUND WAS IN SOME WAYS EASIER THAN DEFEAT",
+    "words": 20,
+    "teacher_hyp": "Others had died before during the 20s, and death during the last round was in some ways easier than defeat.",
+    "student_hyp": "Others had died before during the 20s, and death during the last round was, in some ways, easier than defeat.",
+    "teacher_s": 3.0312,
+    "student_s": 2.3083,
+    "teacher_errors": 0,
+    "student_errors": 0
+   },
+   {
+    "id": "1272-141231-0026",
+    "audio_s": 6.635,
+    "ref": "BREATHING DEEPLY BRION SOFTLY SPOKE THE AUTO HYPNOTIC PHRASES THAT TRIGGERED THE PROCESS",
+    "words": 13,
+    "teacher_hyp": "Breathing deeply, Brion softly spoke the auto-hypnotic phrases that triggered the process.",
+    "student_hyp": "Breathing deeply, Brienne softly spoke the auto-hypnotic phrases that triggered the process.",
+    "teacher_s": 2.9601,
+    "student_s": 2.4293,
+    "teacher_errors": 0,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0027",
+    "audio_s": 6.57,
+    "ref": "WHEN THE BUZZER SOUNDED HE PULLED HIS FOIL FROM HIS SECOND'S STARTLED GRASP AND RAN FORWARD",
+    "words": 17,
+    "teacher_hyp": "When the buzzer sounded, he pulled his foil from his second startled grasp and ran forward.",
+    "student_hyp": "When the buzzer sounded, he pulled his foil from his second startled grasp and ran forward.",
+    "teacher_s": 3.0802,
+    "student_s": 2.3339,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0028",
+    "audio_s": 5.65,
+    "ref": "IROLG LOOKED AMAZED AT THE SUDDEN FURY OF THE ATTACK THEN SMILED",
+    "words": 12,
+    "teacher_hyp": "Our old clerk amazed at the sudden fury of the attack, then smiled.",
+    "student_hyp": "Our role looked amazed at the sudden fury of the attack, then smiled.",
+    "teacher_s": 2.6238,
+    "student_s": 2.1119,
+    "teacher_errors": 3,
+    "student_errors": 2
+   },
+   {
+    "id": "1272-141231-0029",
+    "audio_s": 6.88,
+    "ref": "HE THOUGHT IT WAS A LAST BURST OF ENERGY HE KNEW HOW CLOSE THEY BOTH WERE TO EXHAUSTION",
+    "words": 18,
+    "teacher_hyp": "He thought it was the last burst of energy. He knew how close they both were to exhaustion.",
+    "student_hyp": "He thought it was the last burst of energy. He knew how close they both were to exhaustion.",
+    "teacher_s": 2.8065,
+    "student_s": 2.2402,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0030",
+    "audio_s": 7.13,
+    "ref": "BRION SAW SOMETHING CLOSE TO PANIC ON HIS OPPONENT'S FACE WHEN THE MAN FINALLY RECOGNIZED HIS ERROR",
+    "words": 18,
+    "teacher_hyp": "Brian saw something close to panic on his opponent's face when the man finally recognized his error.",
+    "student_hyp": "Breon saw something close to panic on his opponent's face when the man finally recognized his error.",
+    "teacher_s": 2.6816,
+    "student_s": 2.1755,
+    "teacher_errors": 1,
+    "student_errors": 1
+   },
+   {
+    "id": "1272-141231-0031",
+    "audio_s": 7.115,
+    "ref": "A WAVE OF DESPAIR ROLLED OUT FROM IROLG BRION SENSED IT AND KNEW THE FIFTH POINT WAS HIS",
+    "words": 18,
+    "teacher_hyp": "A wave of despair rolled out from Eirog, ryan sensed it, and knew the fifth point was his.",
+    "student_hyp": "A wave of despair rolled out from our old re-encented it and knew the fifth point was his.",
+    "teacher_s": 2.862,
+    "student_s": 2.2962,
+    "teacher_errors": 2,
+    "student_errors": 4
+   },
+   {
+    "id": "1272-141231-0032",
+    "audio_s": 4.48,
+    "ref": "THEN THE POWERFUL TWIST THAT THRUST IT ASIDE IN AND UNDER THE GUARD",
+    "words": 13,
+    "teacher_hyp": "Then the powerful twist that's rested aside. In and under the guard.",
+    "student_hyp": "Then the powerful twist that thrusts to the side, in and under the guard,",
+    "teacher_s": 2.667,
+    "student_s": 2.458,
+    "teacher_errors": 2,
+    "student_errors": 4
+   }
+  ],
+  "show_ids": [
+   "1272-128104-0000",
+   "1272-128104-0001",
+   "1272-128104-0003"
+  ]
+ },
+ "mlm": {
+  "models": {
+   "teacher": "google-bert/bert-base-uncased",
+   "student": "distilbert/distilbert-base-uncased"
+  },
+  "summary": {
+   "params_m": {
+    "teacher": 109.5,
+    "student": 67.0
+   },
+   "layers": {
+    "teacher": 12,
+    "student": 6
+   },
+   "median_s": {
+    "teacher": 0.03879,
+    "student": 0.02309
+   },
+   "speedup_median": 1.7352748691099475,
+   "accuracy": {
+    "teacher": 0.1095890410958904,
+    "student": 0.1232876712328767
+   },
+   "agreement": 0.4657534246575342,
+   "sentences": 73
+  },
+  "rows": [
+   {
+    "id": "1272-128104-0000",
+    "text": "mister quilter is the [MASK] of the middle classes and we are glad to welcome his gospel",
+    "target": "apostle",
+    "teacher_top1": "leader",
+    "student_top1": "leader",
+    "teacher_s": 0.05303,
+    "student_s": 0.03056
+   },
+   {
+    "id": "1272-128104-0001",
+    "text": "nor is mister quilter's manner less [MASK] than his matter",
+    "target": "interesting",
+    "teacher_top1": "refined",
+    "student_top1": "refined",
+    "teacher_s": 0.04436,
+    "student_s": 0.02641
+   },
+   {
+    "id": "1272-128104-0002",
+    "text": "he tells us that at this festive season of the year with [MASK] and roast beef looming before us similes drawn from eating and its results occur most readily to the mind",
+    "target": "christmas",
+    "teacher_top1": "pork",
+    "student_top1": "pork",
+    "teacher_s": 0.06974,
+    "student_s": 0.04366
+   },
+   {
+    "id": "1272-128104-0003",
+    "text": "he has grave doubts whether sir [MASK] leighton's work is really greek after all and can discover in it but little of rocky ithaca",
+    "target": "frederick",
+    "teacher_top1": "william",
+    "student_top1": "william",
+    "teacher_s": 0.05444,
+    "student_s": 0.03716
+   },
+   {
+    "id": "1272-128104-0004",
+    "text": "linnell's pictures are a sort of up guards and at em paintings and mason's exquisite idylls are as national as a jingo poem mister birket foster's [MASK] smile at one much in the same way that mister carker used to flash his teeth and mister john collier gives his sitter a cheerful slap on the back before he says like a shampooer in a turkish bath next man",
+    "target": "landscapes",
+    "teacher_top1": "eyes",
+    "student_top1": "charming",
+    "teacher_s": 0.16326,
+    "student_s": 0.10136
+   },
+   {
+    "id": "1272-128104-0005",
+    "text": "it is obviously [MASK] for us to point out how luminous these criticisms are how delicate in expression",
+    "target": "unnecessary",
+    "teacher_top1": "important",
+    "student_top1": "important",
+    "teacher_s": 0.05161,
+    "student_s": 0.03233
+   },
+   {
+    "id": "1272-128104-0006",
+    "text": "on the general [MASK] of art mister quilter writes with equal lucidity",
+    "target": "principles",
+    "teacher_top1": "principles",
+    "student_top1": "principles",
+    "teacher_s": 0.0464,
+    "student_s": 0.02896
+   },
+   {
+    "id": "1272-128104-0007",
+    "text": "painting he tells us is of a different quality to [MASK] and finish in art is adding more fact",
+    "target": "mathematics",
+    "teacher_top1": "start",
+    "student_top1": "paint",
+    "teacher_s": 0.05106,
+    "student_s": 0.02079
+   },
+   {
+    "id": "1272-128104-0008",
+    "text": "as for etchings they are of two kinds [MASK] and foreign",
+    "target": "british",
+    "teacher_top1": ":",
+    "student_top1": "domestic",
+    "teacher_s": 0.03468,
+    "student_s": 0.02478
+   },
+   {
+    "id": "1272-128104-0009",
+    "text": "he laments most bitterly the divorce that has been made between [MASK] art and what we usually call pictures makes the customary appeal to the last judgment and reminds us that in the great days of art michael angelo was the furnishing upholsterer",
+    "target": "decorative",
+    "teacher_top1": "the",
+    "student_top1": "fine",
+    "teacher_s": 0.08503,
+    "student_s": 0.04017
+   },
+   {
+    "id": "1272-128104-0010",
+    "text": "near the fire and the [MASK] fred brought home from india on the mantel board",
+    "target": "ornaments",
+    "teacher_top1": "pictures",
+    "student_top1": "fire",
+    "teacher_s": 0.04576,
+    "student_s": 0.02482
+   },
+   {
+    "id": "1272-128104-0011",
+    "text": "in fact he is quite severe on mister ruskin for not recognising that a picture should denote the frailty of man and remarks with [MASK] courtesy and felicitous grace that many phases of feeling",
+    "target": "pleasing",
+    "teacher_top1": "such",
+    "student_top1": "utmost",
+    "teacher_s": 0.05228,
+    "student_s": 0.03066
+   },
+   {
+    "id": "1272-128104-0012",
+    "text": "only [MASK] his own work never does get good",
+    "target": "unfortunately",
+    "teacher_top1": ",",
+    "student_top1": "if",
+    "teacher_s": 0.03475,
+    "student_s": 0.0224
+   },
+   {
+    "id": "1272-128104-0013",
+    "text": "mister quilter has missed his chance for he has failed even to make himself the tupper of [MASK]",
+    "target": "painting",
+    "teacher_top1": ".",
+    "student_top1": ".",
+    "teacher_s": 0.05624,
+    "student_s": 0.02437
+   },
+   {
+    "id": "1272-128104-0014",
+    "text": "by [MASK] quilter m a",
+    "target": "harry",
+    "teacher_top1": "the",
+    "student_top1": "ruth",
+    "teacher_s": 0.03721,
+    "student_s": 0.02358
+   },
+   {
+    "id": "1272-135031-0000",
+    "text": "because you were [MASK] instead of conquering the lovely rose princess has become a fiddle without a bow while poor shaggy sits there a cooing dove",
+    "target": "sleeping",
+    "teacher_top1": ",",
+    "student_top1": "lucky",
+    "teacher_s": 0.06169,
+    "student_s": 0.02468
+   },
+   {
+    "id": "1272-135031-0001",
+    "text": "he has gone and gone for good answered polychrome who had managed to squeeze into the room beside the dragon and had witnessed the [MASK] with much interest",
+    "target": "occurrences",
+    "teacher_top1": "incident",
+    "student_top1": "incident",
+    "teacher_s": 0.04668,
+    "student_s": 0.02526
+   },
+   {
+    "id": "1272-135031-0002",
+    "text": "i have [MASK] a prisoner only because i wished to be one and with this he stepped forward and burst the stout chains as easily as if they had been threads",
+    "target": "remained",
+    "teacher_top1": "been",
+    "student_top1": "been",
+    "teacher_s": 0.04402,
+    "student_s": 0.02533
+   },
+   {
+    "id": "1272-135031-0003",
+    "text": "the [MASK] girl had been asleep but she heard the raps and opened the door",
+    "target": "little",
+    "teacher_top1": "little",
+    "student_top1": "little",
+    "teacher_s": 0.04193,
+    "student_s": 0.02712
+   },
+   {
+    "id": "1272-135031-0004",
+    "text": "the king has fled in [MASK] and your friends are asking for you",
+    "target": "disgrace",
+    "teacher_top1": "terror",
+    "student_top1": "exile",
+    "teacher_s": 0.04478,
+    "student_s": 0.01872
+   },
+   {
+    "id": "1272-135031-0005",
+    "text": "i [MASK] ruggedo long ago to send him away but he would not do so",
+    "target": "begged",
+    "teacher_top1": "begged",
+    "student_top1": "begged",
+    "teacher_s": 0.03424,
+    "student_s": 0.02894
+   },
+   {
+    "id": "1272-135031-0006",
+    "text": "i also [MASK] to help your brother to escape but he would not go",
+    "target": "offered",
+    "teacher_top1": "tried",
+    "student_top1": "wanted",
+    "teacher_s": 0.03721,
+    "student_s": 0.02394
+   },
+   {
+    "id": "1272-135031-0007",
+    "text": "he eats and sleeps very [MASK] replied the new king",
+    "target": "steadily",
+    "teacher_top1": "well",
+    "student_top1": "well",
+    "teacher_s": 0.0357,
+    "student_s": 0.02102
+   },
+   {
+    "id": "1272-135031-0008",
+    "text": "i hope he doesn't work too hard said [MASK]",
+    "target": "shaggy",
+    "teacher_top1": ".",
+    "student_top1": ".",
+    "teacher_s": 0.03245,
+    "student_s": 0.02309
+   },
+   {
+    "id": "1272-135031-0009",
+    "text": "he doesn't [MASK] at all",
+    "target": "work",
+    "teacher_top1": "move",
+    "student_top1": "speak",
+    "teacher_s": 0.03028,
+    "student_s": 0.02137
+   },
+   {
+    "id": "1272-135031-0010",
+    "text": "in fact there is [MASK] he can do in these dominions as well as our nomes whose numbers are so great that it worries us to keep them all busy",
+    "target": "nothing",
+    "teacher_top1": "little",
+    "student_top1": "nothing",
+    "teacher_s": 0.06709,
+    "student_s": 0.03957
+   },
+   {
+    "id": "1272-135031-0011",
+    "text": "not exactly [MASK] kaliko",
+    "target": "returned",
+    "teacher_top1": "a",
+    "student_top1": "like",
+    "teacher_s": 0.03048,
+    "student_s": 0.01674
+   },
+   {
+    "id": "1272-135031-0012",
+    "text": "where is my [MASK] now",
+    "target": "brother",
+    "teacher_top1": "father",
+    "student_top1": "heart",
+    "teacher_s": 0.0395,
+    "student_s": 0.02013
+   },
+   {
+    "id": "1272-135031-0013",
+    "text": "[MASK] shaggy in the metal forest",
+    "target": "inquired",
+    "teacher_top1": "something",
+    "student_top1": "•",
+    "teacher_s": 0.03146,
+    "student_s": 0.02347
+   },
+   {
+    "id": "1272-135031-0014",
+    "text": "[MASK] is that",
+    "target": "where",
+    "teacher_top1": "that",
+    "student_top1": "truth",
+    "teacher_s": 0.03105,
+    "student_s": 0.01617
+   },
+   {
+    "id": "1272-135031-0015",
+    "text": "the metal forest is in the great domed cavern the [MASK] in all our dominions replied kaliko",
+    "target": "largest",
+    "teacher_top1": "largest",
+    "student_top1": "highest",
+    "teacher_s": 0.036,
+    "student_s": 0.02072
+   },
+   {
+    "id": "1272-135031-0016",
+    "text": "kaliko [MASK]",
+    "target": "hesitated",
+    "teacher_top1": ".",
+    "student_top1": ";",
+    "teacher_s": 0.03065,
+    "student_s": 0.01879
+   },
+   {
+    "id": "1272-135031-0017",
+    "text": "however if we look sharp we may be able to [MASK] one of these secret ways",
+    "target": "discover",
+    "teacher_top1": "discover",
+    "student_top1": "discover",
+    "teacher_s": 0.04484,
+    "student_s": 0.02558
+   },
+   {
+    "id": "1272-135031-0018",
+    "text": "oh no i'm [MASK] sure he didn't",
+    "target": "quite",
+    "teacher_top1": "pretty",
+    "student_top1": "pretty",
+    "teacher_s": 0.03785,
+    "student_s": 0.01842
+   },
+   {
+    "id": "1272-135031-0019",
+    "text": "that's funny remarked betsy [MASK]",
+    "target": "thoughtfully",
+    "teacher_top1": ".",
+    "student_top1": ".",
+    "teacher_s": 0.03016,
+    "student_s": 0.01805
+   },
+   {
+    "id": "1272-135031-0020",
+    "text": "i don't [MASK] ann knew any magic or she'd have worked it before",
+    "target": "believe",
+    "teacher_top1": "think",
+    "student_top1": "think",
+    "teacher_s": 0.05067,
+    "student_s": 0.02043
+   },
+   {
+    "id": "1272-135031-0021",
+    "text": "i do not know [MASK] shaggy",
+    "target": "confessed",
+    "teacher_top1": "why",
+    "student_top1": "why",
+    "teacher_s": 0.03274,
+    "student_s": 0.02127
+   },
+   {
+    "id": "1272-135031-0022",
+    "text": "true [MASK] kaliko",
+    "target": "agreed",
+    "teacher_top1": "love",
+    "student_top1": "##blood",
+    "teacher_s": 0.02875,
+    "student_s": 0.01639
+   },
+   {
+    "id": "1272-135031-0023",
+    "text": "kaliko went to the big gong and pounded on it just as ruggedo used to do but no one [MASK] the summons",
+    "target": "answered",
+    "teacher_top1": "answered",
+    "student_top1": "answered",
+    "teacher_s": 0.05542,
+    "student_s": 0.02826
+   },
+   {
+    "id": "1272-135031-0024",
+    "text": "having returned to the royal cavern kaliko first pounded the gong and then sat in the throne wearing ruggedo's [MASK] ruby crown and holding in his hand the sceptre which ruggedo had so often thrown at his head",
+    "target": "discarded",
+    "teacher_top1": "new",
+    "student_top1": "ornate",
+    "teacher_s": 0.05501,
+    "student_s": 0.0314
+   },
+   {
+    "id": "1272-141231-0000",
+    "text": "a man said to the [MASK] sir i exist",
+    "target": "universe",
+    "teacher_top1": "police",
+    "student_top1": "devil",
+    "teacher_s": 0.03392,
+    "student_s": 0.02264
+   },
+   {
+    "id": "1272-141231-0001",
+    "text": "sweat [MASK] brion's body trickling into the tight loincloth that was the only garment he wore",
+    "target": "covered",
+    "teacher_top1": "covered",
+    "student_top1": "soaked",
+    "teacher_s": 0.05543,
+    "student_s": 0.02161
+   },
+   {
+    "id": "1272-141231-0002",
+    "text": "the cut on his chest still dripping blood the ache of his overstrained eyes even the soaring arena around him with the thousands of [MASK] were trivialities not worth thinking about",
+    "target": "spectators",
+    "teacher_top1": "people",
+    "student_top1": "bullets",
+    "teacher_s": 0.04603,
+    "student_s": 0.02675
+   },
+   {
+    "id": "1272-141231-0003",
+    "text": "his instant of panic was [MASK] by a small sharp blow high on his chest",
+    "target": "followed",
+    "teacher_top1": "interrupted",
+    "student_top1": "interrupted",
+    "teacher_s": 0.03376,
+    "student_s": 0.01927
+   },
+   {
+    "id": "1272-141231-0004",
+    "text": "one minute a voice said and the time buzzer [MASK]",
+    "target": "sounded",
+    "teacher_top1": ".",
+    "student_top1": ".",
+    "teacher_s": 0.04329,
+    "student_s": 0.0235
+   },
+   {
+    "id": "1272-141231-0005",
+    "text": "a minute is not a very large measure of time and his body needed every [MASK] of it",
+    "target": "fraction",
+    "teacher_top1": "minute",
+    "student_top1": "minute",
+    "teacher_s": 0.04447,
+    "student_s": 0.02078
+   },
+   {
+    "id": "1272-141231-0006",
+    "text": "the buzzer's whirr triggered his muscles into complete [MASK]",
+    "target": "relaxation",
+    "teacher_top1": ".",
+    "student_top1": ".",
+    "teacher_s": 0.03341,
+    "student_s": 0.01904
+   },
+   {
+    "id": "1272-141231-0007",
+    "text": "only his heart and lungs worked on at a strong [MASK] rate",
+    "target": "measured",
+    "teacher_top1": "steady",
+    "student_top1": "pulse",
+    "teacher_s": 0.03395,
+    "student_s": 0.02488
+   },
+   {
+    "id": "1272-141231-0008",
+    "text": "he was in reverie sliding along the borders of [MASK]",
+    "target": "consciousness",
+    "teacher_top1": ".",
+    "student_top1": ".",
+    "teacher_s": 0.03471,
+    "student_s": 0.0272
+   },
+   {
+    "id": "1272-141231-0009",
+    "text": "the [MASK] in the twenties needed undisturbed rest therefore nights in the dormitories were as quiet as death",
+    "target": "contestants",
+    "teacher_top1": "kids",
+    "student_top1": "nights",
+    "teacher_s": 0.05265,
+    "student_s": 0.02148
+   },
+   {
+    "id": "1272-141231-0010",
+    "text": "[MASK] so on this last night when only two of the little cubicles were occupied the thousands of others standing with dark empty doors",
+    "target": "particularly",
+    "teacher_top1": "and",
+    "student_top1": "and",
+    "teacher_s": 0.04616,
+    "student_s": 0.02298
+   },
+   {
+    "id": "1272-141231-0011",
+    "text": "the other voice [MASK] with a harsh urgency clearly used to command",
+    "target": "snapped",
+    "teacher_top1": "spoke",
+    "student_top1": "responds",
+    "teacher_s": 0.033,
+    "student_s": 0.02791
+   },
+   {
+    "id": "1272-141231-0012",
+    "text": "i'm here because the matter is of utmost [MASK] and brandd is the one i must see now stand aside",
+    "target": "importance",
+    "teacher_top1": "importance",
+    "student_top1": "importance",
+    "teacher_s": 0.03879,
+    "student_s": 0.02615
+   },
+   {
+    "id": "1272-141231-0013",
+    "text": "the [MASK]",
+    "target": "twenties",
+    "teacher_top1": ".",
+    "student_top1": ".",
+    "teacher_s": 0.03447,
+    "student_s": 0.02046
+   },
+   {
+    "id": "1272-141231-0014",
+    "text": "he must have drawn his gun because the [MASK] said quickly put that away you're being a fool out",
+    "target": "intruder",
+    "teacher_top1": "voice",
+    "student_top1": "man",
+    "teacher_s": 0.03805,
+    "student_s": 0.0219
+   },
+   {
+    "id": "1272-141231-0015",
+    "text": "there was silence then and still [MASK] brion was once more asleep",
+    "target": "wondering",
+    "teacher_top1": ".",
+    "student_top1": ",",
+    "teacher_s": 0.03289,
+    "student_s": 0.02662
+   },
+   {
+    "id": "1272-141231-0016",
+    "text": "ten [MASK]",
+    "target": "seconds",
+    "teacher_top1": ".",
+    "student_top1": ".",
+    "teacher_s": 0.02794,
+    "student_s": 0.01811
+   },
+   {
+    "id": "1272-141231-0017",
+    "text": "he asked the [MASK] who was kneading his aching muscles",
+    "target": "handler",
+    "teacher_top1": "man",
+    "student_top1": "woman",
+    "teacher_s": 0.03407,
+    "student_s": 0.01947
+   },
+   {
+    "id": "1272-141231-0018",
+    "text": "a red haired mountain of a man with an [MASK] inexhaustible store of energy",
+    "target": "apparently",
+    "teacher_top1": "almost",
+    "student_top1": "apparently",
+    "teacher_s": 0.03629,
+    "student_s": 0.02091
+   },
+   {
+    "id": "1272-141231-0019",
+    "text": "there could be little art in this last and final round of [MASK]",
+    "target": "fencing",
+    "teacher_top1": ".",
+    "student_top1": ".",
+    "teacher_s": 0.03881,
+    "student_s": 0.01887
+   },
+   {
+    "id": "1272-141231-0020",
+    "text": "just thrust and parry and victory to the [MASK]",
+    "target": "stronger",
+    "teacher_top1": ".",
+    "student_top1": "enemy",
+    "teacher_s": 0.03227,
+    "student_s": 0.01782
+   },
+   {
+    "id": "1272-141231-0021",
+    "text": "every man who entered the [MASK] had his own training tricks",
+    "target": "twenties",
+    "teacher_top1": "academy",
+    "student_top1": "academy",
+    "teacher_s": 0.03608,
+    "student_s": 0.02489
+   },
+   {
+    "id": "1272-141231-0022",
+    "text": "there appeared to be an immediate [MASK] with the death trauma as if the two were inextricably linked into one",
+    "target": "association",
+    "teacher_top1": "connection",
+    "student_top1": "connection",
+    "teacher_s": 0.03893,
+    "student_s": 0.02281
+   },
+   {
+    "id": "1272-141231-0023",
+    "text": "the [MASK] that enables someone in a trance to hold his body stiff and unsupported except at two points the head and heels",
+    "target": "strength",
+    "teacher_top1": "device",
+    "student_top1": "device",
+    "teacher_s": 0.05297,
+    "student_s": 0.02533
+   },
+   {
+    "id": "1272-141231-0024",
+    "text": "this is [MASK] impossible when conscious",
+    "target": "physically",
+    "teacher_top1": "almost",
+    "student_top1": "virtually",
+    "teacher_s": 0.03024,
+    "student_s": 0.02079
+   },
+   {
+    "id": "1272-141231-0025",
+    "text": "others had died before during the [MASK] and death during the last round was in some ways easier than defeat",
+    "target": "twenties",
+    "teacher_top1": "round",
+    "student_top1": "tournament",
+    "teacher_s": 0.03684,
+    "student_s": 0.0264
+   },
+   {
+    "id": "1272-141231-0026",
+    "text": "[MASK] deeply brion softly spoke the auto hypnotic phrases that triggered the process",
+    "target": "breathing",
+    "teacher_top1": "more",
+    "student_top1": "how",
+    "teacher_s": 0.04395,
+    "student_s": 0.01901
+   },
+   {
+    "id": "1272-141231-0027",
+    "text": "when the buzzer sounded he pulled his foil from his second's [MASK] grasp and ran forward",
+    "target": "startled",
+    "teacher_top1": "grasping",
+    "student_top1": "grasp",
+    "teacher_s": 0.04199,
+    "student_s": 0.0292
+   },
+   {
+    "id": "1272-141231-0028",
+    "text": "irolg [MASK] amazed at the sudden fury of the attack then smiled",
+    "target": "looked",
+    "teacher_top1": "was",
+    "student_top1": "looked",
+    "teacher_s": 0.04385,
+    "student_s": 0.019
+   },
+   {
+    "id": "1272-141231-0029",
+    "text": "he thought it was a last burst of energy he knew how close they both were to [MASK]",
+    "target": "exhaustion",
+    "teacher_top1": ".",
+    "student_top1": ".",
+    "teacher_s": 0.03685,
+    "student_s": 0.03003
+   },
+   {
+    "id": "1272-141231-0030",
+    "text": "brion saw something close to panic on his opponent's face when the man finally [MASK] his error",
+    "target": "recognized",
+    "teacher_top1": "realized",
+    "student_top1": "realized",
+    "teacher_s": 0.03779,
+    "student_s": 0.02104
+   },
+   {
+    "id": "1272-141231-0031",
+    "text": "a wave of [MASK] rolled out from irolg brion sensed it and knew the fifth point was his",
+    "target": "despair",
+    "teacher_top1": "power",
+    "student_top1": "energy",
+    "teacher_s": 0.04412,
+    "student_s": 0.02158
+   },
+   {
+    "id": "1272-141231-0032",
+    "text": "then the [MASK] twist that thrust it aside in and under the guard",
+    "target": "powerful",
+    "teacher_top1": "same",
+    "student_top1": "downward",
+    "teacher_s": 0.03287,
+    "student_s": 0.01879
+   }
+  ],
+  "show": [
+   {
+    "text": "The teacher [MASK] the students a difficult question.",
+    "teacher": [
+     [
+      "asks",
+      0.6808
+     ],
+     [
+      "asked",
+      0.2901
+     ],
+     [
+      "ask",
+      0.0072
+     ]
+    ],
+    "student": [
+     [
+      "asks",
+      0.6799
+     ],
+     [
+      "asked",
+      0.1139
+     ],
+     [
+      "posed",
+      0.0509
+     ]
+    ]
+   },
+   {
+    "text": "Paris is the [MASK] of France.",
+    "teacher": [
+     [
+      "capital",
+      0.9969
+     ],
+     [
+      "heart",
+      0.0006
+     ],
+     [
+      "center",
+      0.0004
+     ]
+    ],
+    "student": [
+     [
+      "capital",
+      0.9815
+     ],
+     [
+      "birthplace",
+      0.0033
+     ],
+     [
+      "northernmost",
+      0.001
+     ]
+    ]
+   },
+   {
+    "text": "I drink a cup of [MASK] every morning.",
+    "teacher": [
+     [
+      "coffee",
+      0.7645
+     ],
+     [
+      "tea",
+      0.0483
+     ],
+     [
+      "it",
+      0.047
+     ]
+    ],
+    "student": [
+     [
+      "coffee",
+      0.5356
+     ],
+     [
+      "tea",
+      0.1831
+     ],
+     [
+      "water",
+      0.0686
+     ]
+    ]
+   },
+   {
+    "text": "A small model can [MASK] a lot from a large one.",
+    "teacher": [
+     [
+      "differ",
+      0.5901
+     ],
+     [
+      "vary",
+      0.0795
+     ],
+     [
+      "take",
+      0.0398
+     ]
+    ],
+    "student": [
+     [
+      "differ",
+      0.7624
+     ],
+     [
+      "vary",
+      0.0812
+     ],
+     [
+      "differentiate",
+      0.0571
+     ]
+    ]
+   }
+  ]
+ }
+}

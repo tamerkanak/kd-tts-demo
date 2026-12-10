@@ -5,10 +5,11 @@ Machine Learning and Reasoning dersi final demosu. Konu: derin öğrenmede bilgi
 LJSpeech) eğitilmiş hazır bir öğretmen–öğrenci çifti dizüstü bilgisayarda, CPU'da,
 internetsiz çalıştırılıyor.
 
-**Web sürümü:** https://tamerkanak.github.io/kd-tts-demo/ . Aynı beş sekme, ama modeller
-tarayıcıda çalışmıyor; sesler, grafikler ve sayılar bu depodaki kodla önceden üretildi
-(`docs/` klasörü, `scripts/export_site.py`). Kendi cümlenizi denemek için uygulamayı aşağıdaki
-gibi yerelde çalıştırın.
+**Web sürümü:** https://tamerkanak.github.io/kd-tts-demo/ . Sekiz adımlık rehberli sayfa: beş adım bu
+TTS çifti, ardından aynı fikrin iki tanınmış örneği (Whisper → Distil-Whisper, BERT → DistilBERT)
+ve bir özet. Modeller tarayıcıda çalışmıyor; sesler, grafikler ve sayılar bu depodaki kodla önceden
+üretildi (`docs/` klasörü, `scripts/export_site.py`, `scripts/other_pairs.py`). Kendi cümlenizi
+denemek için uygulamayı aşağıdaki gibi yerelde çalıştırın.
 
 | Rol | Model | Nasıl eğitildi | Kaynak |
 |---|---|---|---|
@@ -77,6 +78,10 @@ Bu komut şunları yapar:
 Ek komutlar:
 - `scripts\benchmark.py --summary-only`: yeniden ölçmeden CSV'den özeti yeniden üretir. WER'i güncel normalleştiriciyle tekrar puanlar.
 - `scripts\durations.py`: öğrencinin süre tahminini öğretmeninkiyle karşılaştırır ve sonucu `results/durations.md` dosyasına yazar. Yaklaşık 2 dakika sürer.
+- `scripts\other_pairs.py`: Whisper small.en → Distil-Whisper small.en ve BERT base → DistilBERT
+  çiftlerini aynı bilgisayarda, 73 LibriSpeech kaydıyla (Panayotov vd., 2015, CC BY 4.0) ölçer
+  (`results/other_pairs.md`); sayfadaki üç kayıt da buradan. Yaklaşık
+  9 dakika sürer ve modelleri Hugging Face'ten indirir (yaklaşık 1,8 GB).
 - `scripts\export_site.py`: web sürümünü (`docs/`) yeniden üretir. Önce benchmark çalışmış olmalı. Öğretmeni aynı tohumlarla yeniden çalıştırır ve kare sayılarının benchmark'takiyle birebir aynı çıktığını kontrol eder. Yaklaşık 5 dakika sürer.
 
 ## Sınırlamalar

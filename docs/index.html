@@ -4,26 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bilgi damıtma: yavaş öğretmen, hızlı öğrenci</title>
-<meta name="description" content="Tacotron 2 öğretmen, FastSpeech öğrenci: aynı cümleyi kim daha hızlı ve daha net okuyor? Sesler ve süreler bir dizüstü bilgisayarın işlemcisinde ölçüldü.">
+<meta name="description" content="Bilgi damıtmanın üç örneği: Tacotron 2 → FastSpeech, Whisper → Distil-Whisper, BERT → DistilBERT. Hepsi bir dizüstü bilgisayarın işlemcisinde ölçüldü.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#step-1">1. adıma geç</a>
 
 <div class="shell">
   <aside class="rail">
-    <p class="brand">Bilgi damıtma · TTS</p>
-    <p class="rail-sub">Öğretmen Tacotron 2 → öğrenci FastSpeech</p>
+    <p class="brand">Bilgi damıtma</p>
+    <p class="rail-sub">Büyük öğretmen → küçük, hızlı öğrenci</p>
     <nav aria-label="Adımlar">
       <ol class="steps-nav" id="steps-nav">
-        <li><a href="#step-1"><span class="n">1</span>Hız yarışı</a></li>
+        <li class="steps-group">Konuşma sentezi</li>
+        <li><a href="#step-1"><span class="n">1</span>Hız</a></li>
         <li><a href="#step-2"><span class="n">2</span>Anlaşılırlık</a></li>
         <li><a href="#step-3"><span class="n">3</span>Zor cümle</a></li>
-        <li><a href="#step-4"><span class="n">4</span>Öğrenci ne öğrendi?</a></li>
+        <li><a href="#step-4"><span class="n">4</span>Ne öğrendi?</a></li>
         <li><a href="#step-5"><span class="n">5</span>Hız ayarı</a></li>
+        <li class="steps-group">Başka alanlarda</li>
+        <li><a href="#step-6"><span class="n">6</span>Konuşma tanıma</a></li>
+        <li><a href="#step-7"><span class="n">7</span>Metin</a></li>
+        <li><a href="#step-8"><span class="n">8</span>Özet</a></li>
       </ol>
     </nav>
     <p class="rail-foot">Machine Learning and Reasoning<br>Final demosu, 2026</p>
@@ -38,43 +43,43 @@
       </div>
     </header>
 
-    <!-- 1 · speed race -->
+    <!-- 1 · frame by frame vs all at once -->
     <section class="step" id="step-1" aria-labelledby="s1-title">
-      <p class="kicker"><span class="n">1</span>Hız yarışı</p>
-      <h2 id="s1-title">Aynı cümleyi kim önce bitirir?</h2>
+      <p class="kicker"><span class="n">1</span>Hız</p>
+      <h2 id="s1-title">Öğretmen kare kare çiziyor, öğrenci tek seferde</h2>
       <p class="do">Başlat'a bas.</p>
-      <p class="say" data-say="n2"></p>
-      <div class="race" id="race">
-        <div class="race-bar">
-          <button type="button" class="go" id="race-go">Başlat</button>
-          <p class="clock" aria-hidden="true"><span id="race-clock">0,00</span> s</p>
+      <div class="draw">
+        <div class="draw-bar"><button type="button" class="go" id="draw-go">Başlat</button></div>
+        <div class="strip t" id="strip-t">
+          <div class="strip-head"><span class="who">Öğretmen<small>Tacotron 2</small></span><span class="meta" id="meta-t"></span><span class="time" id="time-t">0,00 s</span></div>
+          <div class="canvas"><img id="mel-t" alt="Öğretmenin ürettiği mel-spektrogram"></div>
         </div>
-        <div class="lanes" id="race-lanes"></div>
-        <p class="sr-only" aria-live="polite" id="race-live"></p>
+        <div class="strip s" id="strip-s">
+          <div class="strip-head"><span class="who">Öğrenci<small>FastSpeech</small></span><span class="meta" id="meta-s"></span><span class="time" id="time-s">0,00 s</span></div>
+          <div class="canvas"><img id="mel-s" alt="Öğrencinin ürettiği mel-spektrogram"></div>
+        </div>
+        <p class="sr-only" aria-live="polite" id="draw-live"></p>
       </div>
-      <div class="verdict" id="race-verdict" hidden>
-        <b id="race-x"></b><span>Öğrenci, öğretmenden bu kadar hızlı.</span>
-      </div>
-      <p class="aside" id="race-note"></p>
+      <div class="verdict" id="draw-verdict" hidden><b id="draw-x"></b><span>Öğrenci, öğretmenden bu kadar hızlı.</span></div>
+      <p class="aside" id="draw-note"></p>
     </section>
 
-    <!-- 2 · intelligibility -->
+    <!-- 2 · intelligible, not natural -->
     <section class="step" id="step-2" aria-labelledby="s2-title">
       <p class="kicker"><span class="n">2</span>Anlaşılırlık</p>
-      <h2 id="s2-title">Hızlı ama anlaşılır mı?</h2>
-      <p class="do">İkisini de dinle. Kırmızı kelimeleri dinleyici yanlış duydu.</p>
+      <h2 id="s2-title">Daha anlaşılır, ama daha doğal değil</h2>
+      <p class="do">İkisini de dinle: kelimelere ve sesin tınısına dikkat et.</p>
       <div class="takes" id="s2-takes"></div>
       <div class="stats two">
-        <div class="stat"><b class="t">%21</b><span>Öğretmenin yanlış duyulan kelimeleri</span></div>
-        <div class="stat"><b class="s">%9</b><span>Öğrencinin yanlış duyulan kelimeleri</span></div>
+        <div class="stat"><b class="s">%9</b><span>Öğrencinin yanlış duyulan kelimeleri. Öğretmende %21.</span></div>
+        <div class="stat"><b class="warn">Robotik</b><span>Kulakla: öğrencinin tınısı daha yapay. Gerçek kayıttan değil, öğretmenin ürettiği seslerden öğrendi.</span></div>
       </div>
-      <p class="aside">6 normal cümlenin toplamı. Dinleyici: Distil-Whisper, o da damıtılmış bir model.</p>
     </section>
 
     <!-- 3 · hard sentence -->
     <section class="step" id="step-3" aria-labelledby="s3-title">
       <p class="kicker"><span class="n">3</span>Zor cümle</p>
-      <h2 id="s3-title">Öğretmen takılıyor, öğrenci takılmıyor</h2>
+      <h2 id="s3-title">Zor cümlede ikisi de iyi değil</h2>
       <p class="do">Öğretmenin denemelerini dinle, sonra öğrenciyi.</p>
       <p class="say" data-say="h1"></p>
       <div class="picker" role="group" aria-label="Öğretmenin denemesi" id="s3-tries"></div>
@@ -82,27 +87,27 @@
       <div class="maps">
         <figure>
           <figcaption><b>Normal cümle:</b> tek, net çizgi. Öğretmen metni sırayla okuyor.</figcaption>
-          <img id="s3-good" alt="Normal cümlede öğretmenin dikkat haritası: düz bir köşegen">
+          <img id="s3-good" alt="Normal cümlede öğretmenin dikkat haritası: tek, net bir çizgi">
         </figure>
         <figure>
           <figcaption><b>the the the:</b> çizgi dağılıyor. Öğretmen metinde nerede olduğunu karıştırıyor.</figcaption>
-          <img id="s3-bad" alt="Zor cümlede öğretmenin dikkat haritası: kırık bir çizgi">
+          <img id="s3-bad" alt="Zor cümlede öğretmenin dikkat haritası: dağılan bir çizgi">
         </figure>
       </div>
       <div class="stats two">
-        <div class="stat"><b class="t">5 / 5</b><span>Öğretmenin takıldığı deneme</span></div>
-        <div class="stat"><b class="s">Hep aynı</b><span>Öğrenci her seferinde aynı, düzgün sesi üretir</span></div>
+        <div class="stat"><b class="t">5 / 5</b><span>Öğretmen her denemede bozuldu, her seferinde başka türlü.</span></div>
+        <div class="stat"><b class="warn">Hep aynı</b><span>Öğrenci 5 denemede de aynı robotik sesi verdi: tutarlı, ama doğru değil.</span></div>
       </div>
     </section>
 
-    <!-- 4 · what the student learned -->
+    <!-- 4 · durations -->
     <section class="step" id="step-4" aria-labelledby="s4-title">
-      <p class="kicker"><span class="n">4</span>Öğrenci ne öğrendi?</p>
+      <p class="kicker"><span class="n">4</span>Ne öğrendi?</p>
       <h2 id="s4-title">Öğretmenin ritmini kopyaladı</h2>
       <p class="do">Mavi ve turuncu çizgiye bak: neredeyse üst üste.</p>
-      <figure class="hero-fig"><img id="s4-fig" alt="Her ses biriminin süresi: öğretmen ve öğrenci"></figure>
+      <figure class="hero-fig"><img id="s4-fig" alt="Her sesin süresi: öğretmen ve öğrenci"></figure>
       <div class="stats one">
-        <div class="stat"><b class="s">%86</b><span>Ses birimlerinde öğretmenle süre farkı en fazla 23 ms (6 normal cümle)</span></div>
+        <div class="stat"><b class="s">%86</b><span>Seslerde öğretmenle süre farkı en fazla 23 ms (6 normal cümle)</span></div>
       </div>
     </section>
 
@@ -113,25 +118,49 @@
       <p class="do">Bir hız seç; ses hemen çalar.</p>
       <div class="picker" role="group" aria-label="Konuşma hızı" id="s5-speeds"></div>
       <p class="aside" id="s5-note"></p>
+    </section>
+
+    <!-- 6 · speech recognition -->
+    <section class="step" id="step-6" aria-labelledby="s6-title">
+      <p class="kicker"><span class="n">6</span>Konuşma tanıma</p>
+      <h2 id="s6-title">Neredeyse aynı yazıyor, biraz daha hızlı</h2>
+      <p class="cast-line" id="s6-cast"></p>
+      <p class="do">Kaydı dinle, iki modelin yazdığını karşılaştır.</p>
+      <div class="picker" role="group" aria-label="Kayıt" id="s6-clips"></div>
+      <div class="takes" id="s6-takes"></div>
+      <div class="stats three" id="s6-stats"></div>
+      <p class="aside" id="s6-note"></p>
+    </section>
+
+    <!-- 7 · text -->
+    <section class="step" id="step-7" aria-labelledby="s7-title">
+      <p class="kicker"><span class="n">7</span>Metin</p>
+      <h2 id="s7-title">Katmanların yarısıyla, aynı düzeyde tahmin</h2>
+      <p class="cast-line" id="s7-cast"></p>
+      <p class="do">Bir cümle seç: boşluğa ne koyuyorlar?</p>
+      <div class="picker" role="group" aria-label="Cümle" id="s7-sents"></div>
+      <p class="blank" id="s7-blank"></p>
+      <div class="guesses" id="s7-guesses"></div>
+      <div class="stats three" id="s7-stats"></div>
+      <p class="aside" id="s7-note"></p>
+    </section>
+
+    <!-- 8 · summary -->
+    <section class="step" id="step-8" aria-labelledby="s8-title">
+      <p class="kicker"><span class="n">8</span>Özet</p>
+      <h2 id="s8-title">Üç alan, aynı fikir: öğrenci hızlanır, bir bedeli olur</h2>
+      <div class="sum-wrap"><table class="sum" id="s8-table"></table></div>
+      <p class="aside" id="s8-note"></p>
 
       <details class="more">
         <summary>Tüm ölçüm tabloları</summary>
         <div class="results" id="results"></div>
       </details>
     </section>
-
-    <footer class="foot">
-      <p>Sesler ve süreler bu kodla önceden üretildi: Intel i7-7700HQ, yalnız işlemci (GPU yok).
-        Kod ve canlı uygulama: <a href="https://github.com/tamerkanak/kd-tts-demo">GitHub</a>.</p>
-      <p>Modeller: <a href="https://huggingface.co/espnet/kan-bayashi_ljspeech_tacotron2">Tacotron 2</a>,
-        <a href="https://huggingface.co/espnet/kan-bayashi_ljspeech_fastspeech">FastSpeech</a> (ESPnet, LJSpeech) ·
-        vocoder <a href="https://huggingface.co/espnet/fastspeech2_conformer_hifigan">HiFi-GAN</a> ·
-        dinleyici <a href="https://huggingface.co/distil-whisper/distil-small.en">Distil-Whisper small.en</a>.</p>
-    </footer>
   </main>
 </div>
 
-<script src="data.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

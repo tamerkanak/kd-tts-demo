@@ -135,6 +135,15 @@ def _plain_axes(ax) -> None:
         ax.spines[side].set_visible(False)
 
 
+def mel_clean(mel: np.ndarray):
+    """Bare mel strip for the guided page's frame-by-frame animation: no axes at all."""
+    fig = plt.figure(figsize=(10.5, 1.4))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.imshow(mel.T, origin="lower", aspect="auto", cmap=RAMP, interpolation="nearest")
+    ax.axis("off")
+    return fig
+
+
 def attention_clean(att_w: np.ndarray):
     """Attention map for the guided web page: no title or ticks; the page carries the caption."""
     fig, ax = plt.subplots(figsize=(10.5, 2.5), layout="constrained")

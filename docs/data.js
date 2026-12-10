@@ -1870,9 +1870,17 @@ window.KD = {
   "fig/temp_9.5.png",
   "fig/temp_10.0.png"
  ],
- "results_html": "<h2>Ölçüm sonuçları</h2>\n<p><em>2026-12-07 · Intel64 Family 6 Model 158 Stepping 9, GenuineIntel · torch 2.11.0+cpu, 4 iş parçacığı, yalnız CPU · toplam ölçüm süresi 13,5 dk</em></p>\n<p>Protokol: önce ısınma; öğretmen 5 farklı tohumla, öğrenciler 3 tekrar (her tekrarda birebir aynı ses); modeller her cümlede sırayla çalıştırıldı. Vocoder üç model için aynı: <code>espnet/fastspeech2_conformer_hifigan</code>.</p>\n<h3>Hız (normal cümleler, medyan)</h3>\n<table>\n<thead>\n<tr>\n<th>Model</th>\n<th>Rol</th>\n<th>Parametre</th>\n<th>Akustik model (s)</th>\n<th>Vocoder (s)</th>\n<th>Toplam (s)</th>\n<th>RTF yalnız model</th>\n<th>RTF toplam</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Tacotron 2</td>\n<td>Öğretmen</td>\n<td>26,7 M</td>\n<td>2,889</td>\n<td>3,54</td>\n<td>6,44</td>\n<td>0,459</td>\n<td>1,01</td>\n</tr>\n<tr>\n<td>FastSpeech</td>\n<td>Öğrenci</td>\n<td>51,7 M</td>\n<td>0,261</td>\n<td>3,56</td>\n<td>3,80</td>\n<td>0,045</td>\n<td>0,64</td>\n</tr>\n<tr>\n<td>FastSpeech 2</td>\n<td>Karşılaştırma</td>\n<td>37,1 M</td>\n<td>0,440</td>\n<td>3,59</td>\n<td>4,12</td>\n<td>0,072</td>\n<td>0,67</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Öğretmen / öğrenci süre oranı</strong> (cümle başına medyan oran; köşeli parantezde en düşük–en yüksek cümle):</p>\n<ul>\n<li>FastSpeech: akustik aşamada <strong>10,8×</strong> [7,3–12,7], vocoder dahil uçtan uca <strong>1,7×</strong> [1,6–1,9]</li>\n<li>FastSpeech 2: akustik aşamada <strong>6,6×</strong> [5,5–7,7], vocoder dahil uçtan uca <strong>1,7×</strong> [1,6–1,9]</li>\n</ul>\n<h3>Anlaşılırlık (otomatik dinleyiciyle kelime hata oranı, WER)</h3>\n<p>Kelime ağırlıklı toplam WER: bütün cümlelerdeki hatalı kelimeler / toplam kelime. Öğretmenin her cümlesi 5 tohumun ortalaması. Köşeli parantez: cümleler üzerinden bootstrap %95 güven aralığı (2000 tekrar). Az cümle olduğu için aralıklar geniş.</p>\n<table>\n<thead>\n<tr>\n<th>Cümle grubu</th>\n<th>Kelime</th>\n<th>Tacotron 2 (öğretmen)</th>\n<th>FastSpeech (öğrenci)</th>\n<th>FastSpeech 2</th>\n<th>Öğretmen − öğrenci farkı</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Normal (6 cümle)</td>\n<td>101</td>\n<td>%21,4 [%8–%41]</td>\n<td>%8,9 [%2–%21]</td>\n<td>%13,9 [%4–%30]</td>\n<td>12,5 puan [5; 23]</td>\n</tr>\n<tr>\n<td>Zor (3 cümle)</td>\n<td>40</td>\n<td>%85,0 [%19–%238]</td>\n<td>%40,0 [%8–%100]</td>\n<td>%157,5 [%20–%475]</td>\n<td>45,0 puan [-1; 138]</td>\n</tr>\n</tbody>\n</table>\n<h3>Cümle cümle: öğretmen takılıyor mu?</h3>\n<p>Öğretmen için 5 tohumun sonucu. &quot;Bozuk&quot; = WER &gt; %50. &quot;Atlanan fonem&quot; = öğretmenin dikkatinin hiç uğramadığı ses birimi sayısı (öğrencide süre tahmini 0 olan). Odak oranı = dikkatin ne kadar net tek bir sese baktığı (yüksek = net). Öğrenciler her seferinde aynı sesi ürettiği için tek değer.</p>\n<table>\n<thead>\n<tr>\n<th>Cümle</th>\n<th>Tür</th>\n<th>Öğretmen WER medyan (aralık)</th>\n<th>Öğretmen bozuk</th>\n<th>Öğretmen atlanan fonem</th>\n<th>Öğretmen odak oranı</th>\n<th>FastSpeech WER</th>\n<th>FastSpeech atlanan fonem</th>\n<th>FastSpeech 2 WER</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Good morning.</td>\n<td>normal</td>\n<td>%100 (%0–%200)</td>\n<td>4/5</td>\n<td>0 (0–0)</td>\n<td>0,63</td>\n<td>%50</td>\n<td>0</td>\n<td>%100</td>\n</tr>\n<tr>\n<td>Hello everyone, today I will show you…</td>\n<td>normal</td>\n<td>%18 (%6–%35)</td>\n<td>0/5</td>\n<td>0 (0–2)</td>\n<td>0,61</td>\n<td>%12</td>\n<td>0</td>\n<td>%0</td>\n</tr>\n<tr>\n<td>Knowledge distillation transfers what…</td>\n<td>normal</td>\n<td>%58 (%50–%58)</td>\n<td>3/5</td>\n<td>0 (0–0)</td>\n<td>0,62</td>\n<td>%33</td>\n<td>0</td>\n<td>%33</td>\n</tr>\n<tr>\n<td>The weather in Istanbul is cold and r…</td>\n<td>normal</td>\n<td>%31 (%0–%38)</td>\n<td>0/5</td>\n<td>0 (0–0)</td>\n<td>0,62</td>\n<td>%0</td>\n<td>0</td>\n<td>%19</td>\n</tr>\n<tr>\n<td>Text to speech systems turn written w…</td>\n<td>normal</td>\n<td>%23 (%23–%32)</td>\n<td>0/5</td>\n<td>2 (0–2)</td>\n<td>0,59</td>\n<td>%9</td>\n<td>0</td>\n<td>%23</td>\n</tr>\n<tr>\n<td>The teacher model speaks one frame at…</td>\n<td>normal</td>\n<td>%0 (%0–%3)</td>\n<td>0/5</td>\n<td>0 (0–0)</td>\n<td>0,62</td>\n<td>%0</td>\n<td>0</td>\n<td>%0</td>\n</tr>\n<tr>\n<td>the the the the the the the the the t…</td>\n<td>zor</td>\n<td>%158 (%100–%633)</td>\n<td>5/5</td>\n<td>1 (1–1)</td>\n<td>0,39</td>\n<td>%100</td>\n<td>0</td>\n<td>%475</td>\n</tr>\n<tr>\n<td>One two three four five six seven eig…</td>\n<td>zor</td>\n<td>%20 (%7–%27)</td>\n<td>0/5</td>\n<td>0 (0–0)</td>\n<td>0,60</td>\n<td>%20</td>\n<td>0</td>\n<td>%20</td>\n</tr>\n<tr>\n<td>Supercalifragilisticexpialidocious is…</td>\n<td>zor</td>\n<td>%23 (%8–%23)</td>\n<td>0/5</td>\n<td>0 (0–0)</td>\n<td>0,62</td>\n<td>%8</td>\n<td>0</td>\n<td>%23</td>\n</tr>\n</tbody>\n</table>\n<h3>Notlar</h3>\n<ul>\n<li>Otomatik dinleyici: <code>distil-whisper/distil-small.en</code> (o da damıtılmış bir model). Metin normalleştirme: küçük harf, noktalama silinir, tire boşluk olur, 0–999 arası rakamlar İngilizce yazıyla; eş sesli kelimeler (two/to, four/for) birleştirilmez. Gerçek insan kaydında (12 LibriSpeech örneği) bu dinleyicinin kendi WER'i ~%6; yani WER'in bir kısmı dinleyicinin hatası.</li>\n<li>Çok kısa seste (Good morning.) ve tekrarlı cümlede (the the the…) dinleyici güvenilmez: kısa seste uydurabilir, tekrarları birleştirebilir. Orada atlanan fonem ve odak oranı daha iyi gösterge.</li>\n<li>Tek makine, yalnız İngilizce (LJSpeech, tek kadın konuşmacı), ses kalitesi için insan dinleme testi yok.</li>\n</ul>\n<h2>Öğrencinin süreleri öğretmeninkini ne kadar izliyor?</h2>\n<p>Her cümle × 5 öğretmen tohumu. Ses birimi (fonem) başına kare sayısı: öğretmen için dikkatin en çok baktığı fonem sayılarak, öğrenci için kendi süre tahmininden. 1 kare ≈ 11,6 ms. Noktalama ve cümle sonu sayılmadı.</p>\n<table>\n<thead>\n<tr>\n<th>Cümle grubu</th>\n<th>Fark ≤ 2 kare olan fonem oranı (medyan)</th>\n<th>Fonem başına medyan fark (kare)</th>\n<th>En büyük fark (kare)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Normal (30 öğretmen çalıştırması)</td>\n<td>%86</td>\n<td>1,0</td>\n<td>40</td>\n</tr>\n<tr>\n<td>Zor (15 öğretmen çalıştırması)</td>\n<td>%73</td>\n<td>1,0</td>\n<td>35</td>\n</tr>\n</tbody>\n</table>\n",
+ "results_html": "<h2>Ölçüm sonuçları</h2>\n<p><em>2026-12-07 · Intel64 Family 6 Model 158 Stepping 9, GenuineIntel · torch 2.11.0+cpu, 4 iş parçacığı, yalnız CPU · toplam ölçüm süresi 13,5 dk</em></p>\n<p>Protokol: önce ısınma; öğretmen 5 farklı tohumla, öğrenciler 3 tekrar (her tekrarda birebir aynı ses); modeller her cümlede sırayla çalıştırıldı. Vocoder üç model için aynı: <code>espnet/fastspeech2_conformer_hifigan</code>.</p>\n<h3>Hız (normal cümleler, medyan)</h3>\n<table>\n<thead>\n<tr>\n<th>Model</th>\n<th>Rol</th>\n<th>Parametre</th>\n<th>Akustik model (s)</th>\n<th>Vocoder (s)</th>\n<th>Toplam (s)</th>\n<th>RTF yalnız model</th>\n<th>RTF toplam</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Tacotron 2</td>\n<td>Öğretmen</td>\n<td>26,7 M</td>\n<td>2,889</td>\n<td>3,54</td>\n<td>6,44</td>\n<td>0,459</td>\n<td>1,01</td>\n</tr>\n<tr>\n<td>FastSpeech</td>\n<td>Öğrenci</td>\n<td>51,7 M</td>\n<td>0,261</td>\n<td>3,56</td>\n<td>3,80</td>\n<td>0,045</td>\n<td>0,64</td>\n</tr>\n<tr>\n<td>FastSpeech 2</td>\n<td>Karşılaştırma</td>\n<td>37,1 M</td>\n<td>0,440</td>\n<td>3,59</td>\n<td>4,12</td>\n<td>0,072</td>\n<td>0,67</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Öğretmen / öğrenci süre oranı</strong> (cümle başına medyan oran; köşeli parantezde en düşük–en yüksek cümle):</p>\n<ul>\n<li>FastSpeech: akustik aşamada <strong>10,8×</strong> [7,3–12,7], vocoder dahil uçtan uca <strong>1,7×</strong> [1,6–1,9]</li>\n<li>FastSpeech 2: akustik aşamada <strong>6,6×</strong> [5,5–7,7], vocoder dahil uçtan uca <strong>1,7×</strong> [1,6–1,9]</li>\n</ul>\n<h3>Anlaşılırlık (otomatik dinleyiciyle kelime hata oranı, WER)</h3>\n<p>Kelime ağırlıklı toplam WER: bütün cümlelerdeki hatalı kelimeler / toplam kelime. Öğretmenin her cümlesi 5 tohumun ortalaması. Köşeli parantez: cümleler üzerinden bootstrap %95 güven aralığı (2000 tekrar). Az cümle olduğu için aralıklar geniş.</p>\n<table>\n<thead>\n<tr>\n<th>Cümle grubu</th>\n<th>Kelime</th>\n<th>Tacotron 2 (öğretmen)</th>\n<th>FastSpeech (öğrenci)</th>\n<th>FastSpeech 2</th>\n<th>Öğretmen − öğrenci farkı</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Normal (6 cümle)</td>\n<td>101</td>\n<td>%21,4 [%8–%41]</td>\n<td>%8,9 [%2–%21]</td>\n<td>%13,9 [%4–%30]</td>\n<td>12,5 puan [5; 23]</td>\n</tr>\n<tr>\n<td>Zor (3 cümle)</td>\n<td>40</td>\n<td>%85,0 [%19–%238]</td>\n<td>%40,0 [%8–%100]</td>\n<td>%157,5 [%20–%475]</td>\n<td>45,0 puan [-1; 138]</td>\n</tr>\n</tbody>\n</table>\n<h3>Cümle cümle: öğretmen takılıyor mu?</h3>\n<p>Öğretmen için 5 tohumun sonucu. &quot;Bozuk&quot; = WER &gt; %50. &quot;Atlanan fonem&quot; = öğretmenin dikkatinin hiç uğramadığı ses birimi sayısı (öğrencide süre tahmini 0 olan). Odak oranı = dikkatin ne kadar net tek bir sese baktığı (yüksek = net). Öğrenciler her seferinde aynı sesi ürettiği için tek değer.</p>\n<table>\n<thead>\n<tr>\n<th>Cümle</th>\n<th>Tür</th>\n<th>Öğretmen WER medyan (aralık)</th>\n<th>Öğretmen bozuk</th>\n<th>Öğretmen atlanan fonem</th>\n<th>Öğretmen odak oranı</th>\n<th>FastSpeech WER</th>\n<th>FastSpeech atlanan fonem</th>\n<th>FastSpeech 2 WER</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Good morning.</td>\n<td>normal</td>\n<td>%100 (%0–%200)</td>\n<td>4/5</td>\n<td>0 (0–0)</td>\n<td>0,63</td>\n<td>%50</td>\n<td>0</td>\n<td>%100</td>\n</tr>\n<tr>\n<td>Hello everyone, today I will show you…</td>\n<td>normal</td>\n<td>%18 (%6–%35)</td>\n<td>0/5</td>\n<td>0 (0–2)</td>\n<td>0,61</td>\n<td>%12</td>\n<td>0</td>\n<td>%0</td>\n</tr>\n<tr>\n<td>Knowledge distillation transfers what…</td>\n<td>normal</td>\n<td>%58 (%50–%58)</td>\n<td>3/5</td>\n<td>0 (0–0)</td>\n<td>0,62</td>\n<td>%33</td>\n<td>0</td>\n<td>%33</td>\n</tr>\n<tr>\n<td>The weather in Istanbul is cold and r…</td>\n<td>normal</td>\n<td>%31 (%0–%38)</td>\n<td>0/5</td>\n<td>0 (0–0)</td>\n<td>0,62</td>\n<td>%0</td>\n<td>0</td>\n<td>%19</td>\n</tr>\n<tr>\n<td>Text to speech systems turn written w…</td>\n<td>normal</td>\n<td>%23 (%23–%32)</td>\n<td>0/5</td>\n<td>2 (0–2)</td>\n<td>0,59</td>\n<td>%9</td>\n<td>0</td>\n<td>%23</td>\n</tr>\n<tr>\n<td>The teacher model speaks one frame at…</td>\n<td>normal</td>\n<td>%0 (%0–%3)</td>\n<td>0/5</td>\n<td>0 (0–0)</td>\n<td>0,62</td>\n<td>%0</td>\n<td>0</td>\n<td>%0</td>\n</tr>\n<tr>\n<td>the the the the the the the the the t…</td>\n<td>zor</td>\n<td>%158 (%100–%633)</td>\n<td>5/5</td>\n<td>1 (1–1)</td>\n<td>0,39</td>\n<td>%100</td>\n<td>0</td>\n<td>%475</td>\n</tr>\n<tr>\n<td>One two three four five six seven eig…</td>\n<td>zor</td>\n<td>%20 (%7–%27)</td>\n<td>0/5</td>\n<td>0 (0–0)</td>\n<td>0,60</td>\n<td>%20</td>\n<td>0</td>\n<td>%20</td>\n</tr>\n<tr>\n<td>Supercalifragilisticexpialidocious is…</td>\n<td>zor</td>\n<td>%23 (%8–%23)</td>\n<td>0/5</td>\n<td>0 (0–0)</td>\n<td>0,62</td>\n<td>%8</td>\n<td>0</td>\n<td>%23</td>\n</tr>\n</tbody>\n</table>\n<h3>Notlar</h3>\n<ul>\n<li>Otomatik dinleyici: <code>distil-whisper/distil-small.en</code> (o da damıtılmış bir model). Metin normalleştirme: küçük harf, noktalama silinir, tire boşluk olur, 0–999 arası rakamlar İngilizce yazıyla; eş sesli kelimeler (two/to, four/for) birleştirilmez. Gerçek insan kaydında (12 LibriSpeech örneği) bu dinleyicinin kendi WER'i ~%6; yani WER'in bir kısmı dinleyicinin hatası.</li>\n<li>Çok kısa seste (Good morning.) ve tekrarlı cümlede (the the the…) dinleyici güvenilmez: kısa seste uydurabilir, tekrarları birleştirebilir. Orada atlanan fonem ve odak oranı daha iyi gösterge.</li>\n<li>Tek makine, yalnız İngilizce (LJSpeech, tek kadın konuşmacı), ses kalitesi için insan dinleme testi yok.</li>\n</ul>\n<h2>Öğrencinin süreleri öğretmeninkini ne kadar izliyor?</h2>\n<p>Her cümle × 5 öğretmen tohumu. Ses birimi (fonem) başına kare sayısı: öğretmen için dikkatin en çok baktığı fonem sayılarak, öğrenci için kendi süre tahmininden. 1 kare ≈ 11,6 ms. Noktalama ve cümle sonu sayılmadı.</p>\n<table>\n<thead>\n<tr>\n<th>Cümle grubu</th>\n<th>Fark ≤ 2 kare olan fonem oranı (medyan)</th>\n<th>Fonem başına medyan fark (kare)</th>\n<th>En büyük fark (kare)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Normal (30 öğretmen çalıştırması)</td>\n<td>%86</td>\n<td>1,0</td>\n<td>40</td>\n</tr>\n<tr>\n<td>Zor (15 öğretmen çalıştırması)</td>\n<td>%73</td>\n<td>1,0</td>\n<td>35</td>\n</tr>\n</tbody>\n</table>\n<h2>Diğer öğretmen → öğrenci çiftleri</h2>\n<p><em>2026-12-11 · Intel64 Family 6 Model 158 Stepping 9, GenuineIntel · torch 2.11.0+cpu, 4 iş parçacığı, yalnız CPU, fp32, tek tek (batch 1)</em></p>\n<h3>Konuşma tanıma: Whisper small.en → Distil-Whisper small.en (73 LibriSpeech kaydı, 481 s ses)</h3>\n<table>\n<thead>\n<tr>\n<th>Model</th>\n<th>Rol</th>\n<th>Parametre</th>\n<th>Kodlayıcı / çözücü katmanı</th>\n<th>Kayıt başına medyan süre</th>\n<th>Toplam WER [%95 GA]</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>openai/whisper-small.en</code></td>\n<td>Öğretmen</td>\n<td>241,7 M</td>\n<td>12 / 12</td>\n<td>3,19 s</td>\n<td>%5,0 [%3,4–%7,0]</td>\n</tr>\n<tr>\n<td><code>distil-whisper/distil-small.en</code></td>\n<td>Öğrenci</td>\n<td>166,1 M</td>\n<td>12 / 4</td>\n<td>2,78 s</td>\n<td>%6,1 [%4,2–%8,2]</td>\n</tr>\n</tbody>\n</table>\n<p>Öğrenci kayıt başına medyan <strong>1,2×</strong> hızlı. WER: iki tarafta da Whisper'ın İngilizce metin normalleştiricisi (transformers <code>EnglishTextNormalizer</code>: küçük harf, noktalama silinir, &quot;Mr.&quot; = &quot;mister&quot;, sayılar rakamla); Distil-Whisper makalesi ve Open ASR Leaderboard da bunu kullanıyor. Greedy çözme; süre yalnızca <code>generate</code>. Güven aralığı: kayıtlar üzerinden bootstrap (2000 tekrar).</p>\n<p>Sürenin kodlayıcıda geçen payı (öğrencide öğretmenden aynen kopyalandı): öğretmen %62,5, öğrenci %74,7 (4–10 s'lik ilk 5 kayıt, medyan). Hız kazancı yalnızca çözücüden geliyor.</p>\n<h3>Metin: BERT base → DistilBERT base (73 cümle, her birinde bir kelime gizli)</h3>\n<table>\n<thead>\n<tr>\n<th>Model</th>\n<th>Rol</th>\n<th>Parametre</th>\n<th>Katman</th>\n<th>Cümle başına medyan süre</th>\n<th>Gizli kelimeyi ilk tahminde bulma</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>google-bert/bert-base-uncased</code></td>\n<td>Öğretmen</td>\n<td>109,5 M</td>\n<td>12</td>\n<td>38,8 ms</td>\n<td>%11,0</td>\n</tr>\n<tr>\n<td><code>distilbert/distilbert-base-uncased</code></td>\n<td>Öğrenci</td>\n<td>67,0 M</td>\n<td>6</td>\n<td>23,1 ms</td>\n<td>%12,3</td>\n</tr>\n</tbody>\n</table>\n<p>Öğrenci cümle başına medyan <strong>1,7×</strong> hızlı ve ilk tahmini öğretmeninkiyle <strong>%46,6</strong> oranında aynı. Gizlenen kelime: her LibriSpeech cümlesinde sözlükte tek parça olan, en az 4 harfli en uzun kelime.</p>\n",
  "guided": {
   "att_normal": "fig/g_att_n2_seed0.png",
+  "mel": {
+   "tacotron2": "fig/g_mel_n2_tacotron2.png",
+   "fastspeech": "fig/g_mel_n2_fastspeech.png"
+  },
+  "frames": {
+   "tacotron2": 620,
+   "fastspeech": 530
+  },
   "att_hard": [
    "fig/g_att_h1_seed0.png",
    "fig/g_att_h1_seed1.png",
@@ -1886,6 +1894,238 @@ window.KD = {
    "seed": 4,
    "within2": 0.8644,
    "maxdiff": 7
+  }
+ },
+ "pairs": {
+  "asr": {
+   "models": {
+    "teacher": "openai/whisper-small.en",
+    "student": "distil-whisper/distil-small.en"
+   },
+   "summary": {
+    "params_m": {
+     "teacher": 241.7,
+     "student": 166.1
+    },
+    "decoder_layers": {
+     "teacher": 12,
+     "student": 4
+    },
+    "encoder_layers": {
+     "teacher": 12,
+     "student": 12
+    },
+    "encoder_share": {
+     "teacher": 0.625,
+     "student": 0.747
+    },
+    "median_s": {
+     "teacher": 3.1854,
+     "student": 2.7817
+    },
+    "speedup_median": 1.2184991561355123,
+    "total_s": {
+     "teacher": 258.9017,
+     "student": 209.8568
+    },
+    "wer": {
+     "teacher": {
+      "wer": 0.0504704875962361,
+      "lo": 0.03390942307050619,
+      "hi": 0.06972887992406264
+     },
+     "student": {
+      "wer": 0.06073567151411463,
+      "lo": 0.04151584932623797,
+      "hi": 0.08208500787537681
+     }
+    },
+    "clips": 73,
+    "audio_total_s": 481.0,
+    "normalizer": "transformers EnglishTextNormalizer (Whisper)"
+   },
+   "show": [
+    {
+     "audio": "audio/ls_1.mp3",
+     "ref": "MISTER QUILTER IS THE APOSTLE OF THE MIDDLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL",
+     "audio_s": 5.855,
+     "teacher_hyp": "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+     "student_hyp": "Mr. Quilter is the Apostle of the Middle Classes, and we are glad to welcome his Gospel.",
+     "teacher_s": 4.5457,
+     "student_s": 3.2991
+    },
+    {
+     "audio": "audio/ls_2.mp3",
+     "ref": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER",
+     "audio_s": 4.815,
+     "teacher_hyp": "Nor is Mr. Quilter's manner less interesting than his matter.",
+     "student_hyp": "Nor is Mr. Quilter's manner less interesting than his matter.",
+     "teacher_s": 3.5679,
+     "student_s": 3.1924
+    },
+    {
+     "audio": "audio/ls_3.mp3",
+     "ref": "HE HAS GRAVE DOUBTS WHETHER SIR FREDERICK LEIGHTON'S WORK IS REALLY GREEK AFTER ALL AND CAN DISCOVER IN IT BUT LITTLE OF ROCKY ITHACA",
+     "audio_s": 9.9,
+     "teacher_hyp": "He has grave doubts whether Sir Frederick Layton's work is really Greek after all, and can discover in it but little of rocky Ithaca.",
+     "student_hyp": "He has grave doubts whether Sir Frederick Layton's work is really Greek after all, and can discover in it but little of Rocky Ithaca.",
+     "teacher_s": 4.7865,
+     "student_s": 2.9944
+    }
+   ]
+  },
+  "mlm": {
+   "models": {
+    "teacher": "google-bert/bert-base-uncased",
+    "student": "distilbert/distilbert-base-uncased"
+   },
+   "summary": {
+    "params_m": {
+     "teacher": 109.5,
+     "student": 67.0
+    },
+    "layers": {
+     "teacher": 12,
+     "student": 6
+    },
+    "median_s": {
+     "teacher": 0.03879,
+     "student": 0.02309
+    },
+    "speedup_median": 1.7352748691099475,
+    "accuracy": {
+     "teacher": 0.1095890410958904,
+     "student": 0.1232876712328767
+    },
+    "agreement": 0.4657534246575342,
+    "sentences": 73
+   },
+   "show": [
+    {
+     "text": "The teacher [MASK] the students a difficult question.",
+     "teacher": [
+      [
+       "asks",
+       0.6808
+      ],
+      [
+       "asked",
+       0.2901
+      ],
+      [
+       "ask",
+       0.0072
+      ]
+     ],
+     "student": [
+      [
+       "asks",
+       0.6799
+      ],
+      [
+       "asked",
+       0.1139
+      ],
+      [
+       "posed",
+       0.0509
+      ]
+     ]
+    },
+    {
+     "text": "Paris is the [MASK] of France.",
+     "teacher": [
+      [
+       "capital",
+       0.9969
+      ],
+      [
+       "heart",
+       0.0006
+      ],
+      [
+       "center",
+       0.0004
+      ]
+     ],
+     "student": [
+      [
+       "capital",
+       0.9815
+      ],
+      [
+       "birthplace",
+       0.0033
+      ],
+      [
+       "northernmost",
+       0.001
+      ]
+     ]
+    },
+    {
+     "text": "I drink a cup of [MASK] every morning.",
+     "teacher": [
+      [
+       "coffee",
+       0.7645
+      ],
+      [
+       "tea",
+       0.0483
+      ],
+      [
+       "it",
+       0.047
+      ]
+     ],
+     "student": [
+      [
+       "coffee",
+       0.5356
+      ],
+      [
+       "tea",
+       0.1831
+      ],
+      [
+       "water",
+       0.0686
+      ]
+     ]
+    },
+    {
+     "text": "A small model can [MASK] a lot from a large one.",
+     "teacher": [
+      [
+       "differ",
+       0.5901
+      ],
+      [
+       "vary",
+       0.0795
+      ],
+      [
+       "take",
+       0.0398
+      ]
+     ],
+     "student": [
+      [
+       "differ",
+       0.7624
+      ],
+      [
+       "vary",
+       0.0812
+      ],
+      [
+       "differentiate",
+       0.0571
+      ]
+     ]
+    }
+   ]
   }
  }
 };
