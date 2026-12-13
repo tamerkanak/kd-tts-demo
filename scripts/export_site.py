@@ -56,7 +56,6 @@ TEMPS = [round(1.0 + 0.5 * i, 1) for i in range(19)]  # 1.0 … 10.0, as the app
 # student on 86% of sounds, the median over all normal runs in results/durations.md,
 # so it is a typical run, not the best one.
 GUIDED_NORMAL = ("n2", 0)
-GUIDED_HARD = "h1"
 GUIDED_DURATIONS = ("n2", 4)
 
 # Button labels: the app's own where it has one, short names for the rest.
@@ -208,12 +207,37 @@ def export_temperature() -> list[str]:
     return figs
 
 
+def word_map(text: str, toks: list[str]) -> tuple[list[str], list[int], list[int]]:
+    """Words of the sentence, sounds (phonemes) per word, and the word index of every token.
+
+    Punctuation and <eos> belong to the word before them. Checks that g2p on single words gives
+    the same phonemes as on the whole sentence, so the word labels cannot drift."""
+    words = text.split()
+    phones = [[t for t in tokens(w.strip(",.!?;:"))[:-1] if t[0].isalpha()] for w in words]
+    assert sum(phones, []) == [t for t in toks if t[0].isalpha()], "per-word g2p differs from the sentence"
+    owner, w, left = [], 0, len(phones[0])
+    for t in toks:
+        if t[0].isalpha():
+            while left == 0:
+                w, left = w + 1, len(phones[w + 1])
+            left -= 1
+        owner.append(w)
+    return words, [len(p) for p in phones], owner
+
+
 def export_guided() -> dict:
-    """Clean figures for the guided page: no titles or tick labels, the page carries the captions."""
+    """Figures and data for the guided page; the page itself carries the captions."""
     texts = {s: t for s, _, t in SENTENCES}
     sid, seed = GUIDED_NORMAL
     out, _ = acoustic("tacotron2", texts[sid], seed=seed)
-    guided = {"att_normal": save_fig(plots.attention_clean(out["att_w"].numpy()), f"g_att_{sid}_seed{seed}.png")}
+    toks = tokens(texts[sid])
+    words, counts, owner = word_map(texts[sid], toks)
+    # Step 3: which word the teacher is reading at each frame (attention peak, never moving back).
+    att = out["att_w"].numpy()
+    reading = np.maximum.accumulate(np.array([owner[min(i, len(owner) - 1)] for i in att.argmax(1)]))
+    seg = [[0, int(reading[0])]] + [[f, int(reading[f])] for f in range(1, len(reading)) if reading[f] != reading[f - 1]]
+    guided = {"read": {"img": save_fig(plots.attention_bleed(att), f"g_attb_{sid}_seed{seed}.png"),
+                       "words": words, "frames": int(att.shape[0]), "seg": seg}}
     # Step 1 draws these strips: the teacher's frame by frame, the student's all at once.
     student, _ = acoustic("fastspeech", texts[sid], seed=None)
     guided["mel"] = {
@@ -221,12 +245,6 @@ def export_guided() -> dict:
         "fastspeech": save_fig(plots.mel_clean(student["feat_gen_denorm"].numpy()), f"g_mel_{sid}_fastspeech.png"),
     }
     guided["frames"] = {"tacotron2": int(out["feat_gen"].shape[0]), "fastspeech": int(student["feat_gen"].shape[0])}
-    guided["att_hard"] = []
-    for seed in TEACHER_SEEDS:
-        out, _ = acoustic("tacotron2", texts[GUIDED_HARD], seed=seed)
-        guided["att_hard"].append(
-            save_fig(plots.attention_clean(out["att_w"].numpy()), f"g_att_{GUIDED_HARD}_seed{seed}.png")
-        )
 
     sid, seed = GUIDED_DURATIONS
     teacher, _ = acoustic("tacotron2", texts[sid], seed=seed)
@@ -234,7 +252,9 @@ def export_guided() -> dict:
     td, sd, toks = teacher["duration"].numpy(), student["duration"].numpy(), tokens(texts[sid])
     n = min(len(td), len(sd), len(toks))
     is_phone = np.array([t[0].isalpha() for t in toks[:n]])  # same rule as the 86% statistic
-    guided["dur"] = save_fig(plots.durations_clean(td[:n][is_phone], sd[:n][is_phone]), f"g_dur_{sid}_seed{seed}.png")
+    words, counts, _ = word_map(texts[sid], toks)
+    guided["dur"] = save_fig(plots.durations_words(td[:n][is_phone], sd[:n][is_phone], words, counts),
+                             f"g_durw_{sid}_seed{seed}.png")
     guided["dur_example"] = {"sid": sid, "seed": seed, **duration_stats(toks, td, sd)}
     return guided
 

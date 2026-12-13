@@ -155,6 +155,47 @@ def attention_clean(att_w: np.ndarray):
     return fig
 
 
+def attention_bleed(att_w: np.ndarray):
+    """Attention map with no margins, so the page can lay a playhead over it: x = time, y = text."""
+    fig = plt.figure(figsize=(10.5, 2.6))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.imshow(att_w.T, origin="lower", aspect="auto", cmap=RAMP, vmin=0, vmax=1, interpolation="nearest")
+    ax.axis("off")
+    return fig
+
+
+def durations_words(teacher: np.ndarray, student: np.ndarray, words: list[str], counts: list[int]):
+    """Milliseconds per sound, teacher vs student, with the sentence's words under the x axis.
+
+    counts[i] is how many sounds (phonemes) word i has; word bands alternate in shade and their
+    labels alternate between two rows so short neighbours never overlap."""
+    n = min(len(teacher), len(student), sum(counts))
+    ms = 1000 * HOP / 22050
+    x = np.arange(n)
+    fig, ax = plt.subplots(figsize=(10.5, 3.5), layout="constrained")
+    start, mids = 0, []
+    for i, c in enumerate(counts):
+        if i % 2 == 0:
+            ax.axvspan(start - 0.5, start + c - 0.5, color="#f1f3f6", lw=0)
+        mids.append(start + (c - 1) / 2)
+        start += c
+    for series, key in ((teacher, "tacotron2"), (student, "fastspeech")):
+        ax.plot(x, series[:n] * ms, color=COLORS[key], linewidth=2.6, marker="o", markersize=4)
+    top = max(teacher[:n].max(), student[:n].max()) * ms
+    ax.text(0, top * 1.08, "Öğretmen", color=COLORS["tacotron2"], fontsize=13, fontweight="bold")
+    ax.text(n * 0.13, top * 1.08, "Öğrenci", color=COLORS["fastspeech"], fontsize=13, fontweight="bold")
+    ax.set_ylim(0, top * 1.25)
+    ax.set_xlim(-0.5, n - 0.5)
+    ax.set_xticks(mids, ["\n" + w if i % 2 else w for i, w in enumerate(words)], fontsize=15, color=TEXT)
+    ax.tick_params(axis="x", length=0)
+    ax.set_xlabel("her nokta, o kelimedeki bir ses", labelpad=8)
+    ax.set_ylabel("süre (ms)")
+    ax.yaxis.grid(True, color=GRID)
+    ax.set_axisbelow(True)
+    _plain_axes(ax)
+    return fig
+
+
 def durations_clean(teacher: np.ndarray, student: np.ndarray):
     """Frames per sound, teacher vs student, labeled in place instead of a legend."""
     n = min(len(teacher), len(student))

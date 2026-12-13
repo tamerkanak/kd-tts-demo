@@ -52,6 +52,22 @@
   });
   player.addEventListener("ended", release);
 
+  // Some rows drive a picture while they play (step 3): play button → fn(progress 0..1), every frame.
+  const tickers = new Map();
+  let ticking = null, tickRaf = 0;
+  function tick() {
+    if (ticking) ticking(player.duration ? player.currentTime / player.duration : 0);
+    if (!player.paused) tickRaf = requestAnimationFrame(tick);
+  }
+  player.addEventListener("play", () => {
+    const next = tickers.get(current) || null;
+    if (ticking && ticking !== next) ticking(0);
+    ticking = next;
+    cancelAnimationFrame(tickRaf);
+    tick();
+  });
+  player.addEventListener("ended", () => { ticking?.(0); ticking = null; });
+
   function playButton(src, label) {
     const b = document.createElement("button");
     b.type = "button";
@@ -147,43 +163,39 @@
     take({ cls: "s", src: MAIN.audio.fastspeech, who: "Öğrenci", sub: "FastSpeech", numHtml: wer(s0.wer), heard: markHeard(MAIN.text, s0.hyp) }),
   );
 
-  // ---------------------------------------------------------------- step 3: the hard sentence
-  $("#s3-good").src = G.att_normal;
-  let tryIdx = 0;
-  const tries = $("#s3-tries");
-  function renderHard() {
-    release();
-    $("#s3-takes").replaceChildren(
-      take({ cls: "t", src: HARD.audio.tacotron2[tryIdx], who: "Öğretmen", sub: `${tryIdx + 1}. deneme` }),
-      take({ cls: "s", src: HARD.audio.fastspeech, who: "Öğrenci", sub: "her denemede aynı ses" }),
-    );
-    $("#s3-bad").src = G.att_hard[tryIdx];
-  }
-  pills(tries, KD.seeds.map((_, i) => `Deneme ${i + 1}`), (i) => { tryIdx = i; renderHard(); play($("#s3-takes .take.t .play")); });
-  press(tries, 0);
-  renderHard();
+  // ---------------------------------------------------------------- step 3: how the teacher reads
+  // The same teacher run as steps 1-2. While it plays, a line crosses the attention map and the
+  // word under the attention peak lights up (data: export_site.word_map → guided.read).
+  const R = G.read;
+  $("#s3-img").src = R.img;
+  $("#s3-n").textContent = G.frames.tacotron2;
+  const line = $("#s3-line"), map = $("#s3-map");
+  R.words.forEach((w, i) => line.append(Object.assign(document.createElement("span"), { textContent: w }), i < R.words.length - 1 ? " " : ""));
+  const wordEls = $$("span", line);
+  $("#s3-takes").replaceChildren(take({ cls: "t", src: MAIN.audio.tacotron2[0], who: "Öğretmen", sub: "Tacotron 2" }));
+  let lit = -1;
+  tickers.set($("#s3-takes .play"), (frac) => {
+    const on = frac > 0 && frac < 1;
+    map.style.setProperty("--p", frac);
+    map.classList.toggle("playing", on);
+    const f = Math.floor(frac * R.frames);
+    let w = -1;
+    if (on) for (const [start, idx] of R.seg) { if (start > f) break; w = idx; }
+    if (w !== lit) { wordEls.forEach((el, i) => el.classList.toggle("on", i === w)); lit = w; }
+  });
 
   // ---------------------------------------------------------------- step 4: durations
   $("#s4-fig").src = G.dur; // a typical run: 86% agreement, the median over all normal runs
-
-  // ---------------------------------------------------------------- step 5: speed control
-  const speeds = KD.speed.runs.n2;
-  const normal = speeds.find((r) => r.factor === 1.0);
-  pills($("#s5-speeds"), speeds.map((r) => num(r.factor, 1).replace(",0", "") + "×"), (i) => {
-    playSrc(speeds[i].audio);
-    $("#s5-note").textContent = `Ses ${num(speeds[i].audio_s, 1)} s (normal hızda ${num(normal.audio_s, 1)} s). Öğretmende böyle bir ayar yok.`;
-  });
-  $("#s5-note").textContent = "Öğrenci her sesin süresini bildiği için hız tek bir sayıyla değişiyor. Öğretmende böyle bir ayar yok.";
 
   // ---------------------------------------------------------------- shared bits for the other pairs
   const stat = (big, cls, text) => `<div class="stat"><b class="${cls}">${big}</b><span>${text}</span></div>`;
   const castLine = (t, s) => `<span><i class="dot t"></i><b>Öğretmen</b> ${esc(t)}</span><span><i class="dot s"></i><b>Öğrenci</b> ${esc(s)}</span>`;
   const P = KD.pairs;
 
-  // ---------------------------------------------------------------- step 6: Whisper → Distil-Whisper
+  // ---------------------------------------------------------------- step 5: Whisper → Distil-Whisper
   if (P) {
     const A = P.asr.summary;
-    $("#s6-cast").innerHTML = castLine(
+    $("#s5-cast").innerHTML = castLine(
       `Whisper small.en · ${num(A.params_m.teacher, 0)} M parametre`,
       `Distil-Whisper small.en · ${num(A.params_m.student, 0)} M`);
     const clips = P.asr.show;
@@ -191,26 +203,26 @@
     function renderClip(i) {
       const c = clips[i];
       release();
-      $("#s6-takes").replaceChildren(
+      $("#s5-takes").replaceChildren(
         take({ src: c.audio, who: "Gerçek kayıt", sub: `${num(c.audio_s, 1)} s, LibriSpeech (CC BY 4.0)`, heard: esc(sentence(c.ref)), label: "Söylenen" }),
         take({ cls: "t", who: "Öğretmen", sub: "Whisper small.en", numHtml: `${num(c.teacher_s)} s<small>sürdü</small>`, heard: markHeard(c.ref, c.teacher_hyp), label: "Yazdı" }),
         take({ cls: "s", who: "Öğrenci", sub: "Distil-Whisper", numHtml: `${num(c.student_s)} s<small>sürdü</small>`, heard: markHeard(c.ref, c.student_hyp), label: "Yazdı" }),
       );
     }
-    pills($("#s6-clips"), clips.map((_, i) => `Kayıt ${i + 1}`), renderClip);
-    press($("#s6-clips"), 0);
+    pills($("#s5-clips"), clips.map((_, i) => `Kayıt ${i + 1}`), renderClip);
+    press($("#s5-clips"), 0);
     renderClip(0);
-    $("#s6-stats").innerHTML =
+    $("#s5-stats").innerHTML =
       stat(num(A.speedup_median, 1) + "×", "s", "Öğrenci daha hızlı (kayıt başına medyan)")
       + stat(`${pct(A.wer.teacher.wer, 1)} → ${pct(A.wer.student.wer, 1)}`, "warn", `Yanlış yazılan kelime, öğretmen → öğrenci (${A.clips} kayıt)`)
       + stat(`${A.decoder_layers.teacher} → ${A.decoder_layers.student}`, "", "Yazıyı üreten katman sayısı");
-    if (A.encoder_share) $("#s6-note").textContent = "Neden yalnız " + num(A.speedup_median, 1) + "×? Sesi dinleyen kısım "
+    if (A.encoder_share) $("#s5-note").textContent = "Neden yalnız " + num(A.speedup_median, 1) + "×? Sesi dinleyen kısım "
       + `(kodlayıcı) öğretmenden aynen kopyalandı ve bu bilgisayarda öğrencinin süresinin ${pct(A.encoder_share.student)} kadarı orada geçiyor. `
       + "Kazanç yalnızca yazıyı üreten kısımdan.";
 
-    // ---------------------------------------------------------------- step 7: BERT → DistilBERT
+    // ---------------------------------------------------------------- step 6: BERT → DistilBERT
     const M = P.mlm.summary;
-    $("#s7-cast").innerHTML = castLine(
+    $("#s6-cast").innerHTML = castLine(
       `BERT base · ${num(M.params_m.teacher, 0)} M, ${M.layers.teacher} katman`,
       `DistilBERT · ${num(M.params_m.student, 0)} M, ${M.layers.student} katman`);
     const sents = P.mlm.show;
@@ -219,27 +231,27 @@
       + "</div>";
     function renderSent(i) {
       const s = sents[i];
-      $("#s7-blank").innerHTML = esc(s.text).replace("[MASK]", "<u>?</u>");
-      $("#s7-guesses").innerHTML = guess("t", "Öğretmen", "BERT", s.teacher) + guess("s", "Öğrenci", "DistilBERT", s.student);
+      $("#s6-blank").innerHTML = esc(s.text).replace("[MASK]", "<u>?</u>");
+      $("#s6-guesses").innerHTML = guess("t", "Öğretmen", "BERT", s.teacher) + guess("s", "Öğrenci", "DistilBERT", s.student);
     }
-    pills($("#s7-sents"), sents.map((_, i) => `Cümle ${i + 1}`), renderSent);
-    press($("#s7-sents"), 0);
+    pills($("#s6-sents"), sents.map((_, i) => `Cümle ${i + 1}`), renderSent);
+    press($("#s6-sents"), 0);
     renderSent(0);
-    $("#s7-stats").innerHTML =
+    $("#s6-stats").innerHTML =
       stat(num(M.speedup_median, 1) + "×", "s", "Öğrenci daha hızlı (cümle başına medyan)")
       + stat(pct(M.agreement), "", `Öğrenci öğretmenle aynı kelimeyi seçti (${M.sentences} kitap cümlesi)`)
       + stat(`${pct(M.accuracy.teacher)} → ${pct(M.accuracy.student)}`, "", "Gizli kelimeyi bulma, öğretmen → öğrenci");
-    $("#s7-note").textContent = "Kitap cümlelerinde gizlenen kelime çoğu zaman nadir bir kelime; bu yüzden ikisi de az buluyor "
+    $("#s6-note").textContent = "Kitap cümlelerinde gizlenen kelime çoğu zaman nadir bir kelime; bu yüzden ikisi de az buluyor "
       + "ve aralarında anlamlı fark yok.";
 
-    // ---------------------------------------------------------------- step 8: summary
+    // ---------------------------------------------------------------- step 7: summary
     const tts = { tp: KD.models.tacotron2.params_m, sp: KD.models.fastspeech.params_m };
-    $("#s8-table").innerHTML = `<thead><tr><th>Alan</th><th>Öğretmen → öğrenci</th><th>Boyut</th><th>Hız</th><th>Bedeli</th></tr></thead><tbody>
+    $("#s7-table").innerHTML = `<thead><tr><th>Alan</th><th>Öğretmen → öğrenci</th><th>Boyut</th><th>Hız</th><th>Bedeli</th></tr></thead><tbody>
       <tr><td>Konuşma sentezi</td><td>Tacotron 2 → FastSpeech</td><td>${num(tts.tp, 0)} M → ${num(tts.sp, 0)} M</td><td><b>${num(T / St, 1)}×</b></td><td>Robotik tını</td></tr>
       <tr><td>Konuşma tanıma</td><td>Whisper → Distil-Whisper</td><td>${num(A.params_m.teacher, 0)} M → ${num(A.params_m.student, 0)} M</td><td><b>${num(A.speedup_median, 1)}×</b></td><td>Yanlış kelime ${pct(A.wer.teacher.wer, 1)} → ${pct(A.wer.student.wer, 1)}</td></tr>
       <tr><td>Metin</td><td>BERT → DistilBERT</td><td>${num(M.params_m.teacher, 0)} M → ${num(M.params_m.student, 0)} M</td><td><b>${num(M.speedup_median, 1)}×</b></td><td>Makaleye göre başarının %3'ü</td></tr>
     </tbody>`;
-    $("#s8-note").textContent = "Hızlar bu bilgisayarın işlemcisinde ölçüldü. Konuşma sentezinde öğrenci öğretmenden büyük: "
+    $("#s7-note").textContent = "Hızlar bu bilgisayarın işlemcisinde ölçüldü. Konuşma sentezinde öğrenci öğretmenden büyük: "
       + "hız küçülmekten değil, sesi tek seferde üretmekten geliyor. DistilBERT'in bedeli: Sanh vd. (2019), GLUE.";
   }
 

@@ -270,3 +270,16 @@ figcaption b { color: var(--ink); font-weight: 600; }
   .sum { font-size: 14px; }
   .sum th, .sum td { padding: 10px; }
 }
+
+/* step 3: the teacher's attention map with a playhead, and the word it is reading */
+.read-map { --p: 0; position: relative; height: 260px; margin: 18px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.read-map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.read-map::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 100%); width: 2px; margin-left: -1px; background: var(--ink); opacity: 0; }
+.read-map.playing::after { opacity: 1; }
+.read-map .ax { position: absolute; font-size: 13px; color: var(--ink-2); background: rgba(255, 255, 255, 0.85); padding: 2px 6px; border-radius: 4px; }
+.read-map .ax.y { left: 8px; top: 8px; }
+.read-map .ax.x { right: 8px; bottom: 8px; }
+.read-line { font: 400 clamp(19px, 2.2vw, 25px)/1.7 var(--serif); margin: 14px 0 0; }
+.read-line span { padding: 1px 3px; border-radius: 4px; }
+.read-line span.on { background: var(--teacher); color: #fff; }
+@media (max-width: 640px) { .read-map { height: 150px; } }
