@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#step-1">1. adıma geç</a>
@@ -22,12 +22,11 @@
         <li class="steps-group">Konuşma sentezi</li>
         <li><a href="#step-1"><span class="n">1</span>Hız</a></li>
         <li><a href="#step-2"><span class="n">2</span>Anlaşılırlık</a></li>
-        <li><a href="#step-3"><span class="n">3</span>Nasıl okuyor?</a></li>
-        <li><a href="#step-4"><span class="n">4</span>Ne öğrendi?</a></li>
+        <li><a href="#step-3"><span class="n">3</span>Ne öğrendi?</a></li>
         <li class="steps-group">Başka alanlarda</li>
-        <li><a href="#step-5"><span class="n">5</span>Konuşma tanıma</a></li>
-        <li><a href="#step-6"><span class="n">6</span>Metin</a></li>
-        <li><a href="#step-7"><span class="n">7</span>Özet</a></li>
+        <li><a href="#step-4"><span class="n">4</span>Konuşma tanıma</a></li>
+        <li><a href="#step-5"><span class="n">5</span>Metin</a></li>
+        <li><a href="#step-6"><span class="n">6</span>Özet</a></li>
       </ol>
     </nav>
     <p class="rail-foot">Machine Learning and Reasoning<br>Final demosu, 2026</p>
@@ -75,65 +74,49 @@
       </div>
     </section>
 
-    <!-- 3 · how the teacher reads -->
+    <!-- 3 · durations -->
     <section class="step" id="step-3" aria-labelledby="s3-title">
-      <p class="kicker"><span class="n">3</span>Nasıl okuyor?</p>
-      <h2 id="s3-title">Öğretmen her karede metindeki yerini arıyor</h2>
-      <p class="do">Öğretmeni dinle: çizgi ilerledikçe okuduğu kelime yanar.</p>
-      <div class="takes" id="s3-takes"></div>
-      <div class="read-map" id="s3-map">
-        <img id="s3-img" alt="Öğretmenin dikkat haritası: soldan sağa zaman, aşağıdan yukarı metin; basamaklı bir çizgi">
-        <span class="ax y">metin ↑</span><span class="ax x">zaman →</span>
-      </div>
-      <p class="read-line" id="s3-line"></p>
-      <div class="stats one">
-        <div class="stat"><b class="t" id="s3-n"></b><span>kare: öğretmen her birinde metne yeniden bakıp sıradaki sesi seçiyor</span></div>
-      </div>
-      <p class="aside">Bir kelime ne kadar uzun yanıyorsa öğretmen orada o kadar kalıyor. Öğrenciye aktarılan bilgi bu süreler.</p>
-    </section>
-
-    <!-- 4 · durations -->
-    <section class="step" id="step-4" aria-labelledby="s4-title">
-      <p class="kicker"><span class="n">4</span>Ne öğrendi?</p>
-      <h2 id="s4-title">Öğrenci aramıyor: öğretmenin sürelerini kopyaladı</h2>
+      <p class="kicker"><span class="n">3</span>Ne öğrendi?</p>
+      <h2 id="s3-title">Öğrenci, öğretmenin her sese verdiği süreyi kopyaladı</h2>
       <p class="do">Kelime kelime izle: mavi ve turuncu neredeyse üst üste.</p>
-      <figure class="hero-fig"><img id="s4-fig" alt="Cümlenin her sesinin süresi, kelimelerin altında: öğretmen ve öğrenci neredeyse aynı"></figure>
+      <figure class="hero-fig"><img id="s3-fig" alt="Cümlenin her sesinin süresi, kelimelerin altında: öğretmen ve öğrenci neredeyse aynı"></figure>
       <div class="stats one">
         <div class="stat"><b class="s">%86</b><span>Seslerde öğretmenle süre farkı en fazla 23 ms (6 normal cümle)</span></div>
       </div>
+      <p class="aside">Eğitimde öğrenciye bu süreler hazır verildi: öğretmenin her seste kaç kare kaldığı, kendi dikkat haritasından sayıldı.</p>
     </section>
 
-    <!-- 5 · speech recognition -->
-    <section class="step" id="step-5" aria-labelledby="s5-title">
-      <p class="kicker"><span class="n">5</span>Konuşma tanıma</p>
-      <h2 id="s5-title">Neredeyse aynı yazıyor, biraz daha hızlı</h2>
-      <p class="cast-line" id="s5-cast"></p>
+    <!-- 4 · speech recognition -->
+    <section class="step" id="step-4" aria-labelledby="s4-title">
+      <p class="kicker"><span class="n">4</span>Konuşma tanıma</p>
+      <h2 id="s4-title">Neredeyse aynı yazıyor, biraz daha hızlı</h2>
+      <p class="cast-line" id="s4-cast"></p>
       <p class="do">Kaydı dinle, iki modelin yazdığını karşılaştır.</p>
-      <div class="picker" role="group" aria-label="Kayıt" id="s5-clips"></div>
-      <div class="takes" id="s5-takes"></div>
+      <div class="picker" role="group" aria-label="Kayıt" id="s4-clips"></div>
+      <div class="takes" id="s4-takes"></div>
+      <div class="stats three" id="s4-stats"></div>
+      <p class="aside" id="s4-note"></p>
+    </section>
+
+    <!-- 5 · text -->
+    <section class="step" id="step-5" aria-labelledby="s5-title">
+      <p class="kicker"><span class="n">5</span>Metin</p>
+      <h2 id="s5-title">Katmanların yarısıyla, aynı düzeyde tahmin</h2>
+      <p class="cast-line" id="s5-cast"></p>
+      <p class="do">Bir cümle seç: boşluğa ne koyuyorlar?</p>
+      <div class="picker" role="group" aria-label="Cümle" id="s5-sents"></div>
+      <p class="blank" id="s5-blank"></p>
+      <div class="guesses" id="s5-guesses"></div>
       <div class="stats three" id="s5-stats"></div>
       <p class="aside" id="s5-note"></p>
     </section>
 
-    <!-- 6 · text -->
+    <!-- 6 · summary -->
     <section class="step" id="step-6" aria-labelledby="s6-title">
-      <p class="kicker"><span class="n">6</span>Metin</p>
-      <h2 id="s6-title">Katmanların yarısıyla, aynı düzeyde tahmin</h2>
-      <p class="cast-line" id="s6-cast"></p>
-      <p class="do">Bir cümle seç: boşluğa ne koyuyorlar?</p>
-      <div class="picker" role="group" aria-label="Cümle" id="s6-sents"></div>
-      <p class="blank" id="s6-blank"></p>
-      <div class="guesses" id="s6-guesses"></div>
-      <div class="stats three" id="s6-stats"></div>
+      <p class="kicker"><span class="n">6</span>Özet</p>
+      <h2 id="s6-title">Üç alan, aynı fikir: öğrenci hızlanır, bir bedeli olur</h2>
+      <div class="sum-wrap"><table class="sum" id="s6-table"></table></div>
       <p class="aside" id="s6-note"></p>
-    </section>
-
-    <!-- 7 · summary -->
-    <section class="step" id="step-7" aria-labelledby="s7-title">
-      <p class="kicker"><span class="n">7</span>Özet</p>
-      <h2 id="s7-title">Üç alan, aynı fikir: öğrenci hızlanır, bir bedeli olur</h2>
-      <div class="sum-wrap"><table class="sum" id="s7-table"></table></div>
-      <p class="aside" id="s7-note"></p>
 
       <details class="more">
         <summary>Tüm ölçüm tabloları</summary>
@@ -143,7 +126,7 @@
   </main>
 </div>
 
-<script src="data.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="data.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

@@ -155,15 +155,6 @@ def attention_clean(att_w: np.ndarray):
     return fig
 
 
-def attention_bleed(att_w: np.ndarray):
-    """Attention map with no margins, so the page can lay a playhead over it: x = time, y = text."""
-    fig = plt.figure(figsize=(10.5, 2.6))
-    ax = fig.add_axes((0, 0, 1, 1))
-    ax.imshow(att_w.T, origin="lower", aspect="auto", cmap=RAMP, vmin=0, vmax=1, interpolation="nearest")
-    ax.axis("off")
-    return fig
-
-
 def durations_words(teacher: np.ndarray, student: np.ndarray, words: list[str], counts: list[int]):
     """Milliseconds per sound, teacher vs student, with the sentence's words under the x axis.
 

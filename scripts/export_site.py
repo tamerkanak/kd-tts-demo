@@ -230,16 +230,9 @@ def export_guided() -> dict:
     texts = {s: t for s, _, t in SENTENCES}
     sid, seed = GUIDED_NORMAL
     out, _ = acoustic("tacotron2", texts[sid], seed=seed)
-    toks = tokens(texts[sid])
-    words, counts, owner = word_map(texts[sid], toks)
-    # Step 3: which word the teacher is reading at each frame (attention peak, never moving back).
-    att = out["att_w"].numpy()
-    reading = np.maximum.accumulate(np.array([owner[min(i, len(owner) - 1)] for i in att.argmax(1)]))
-    seg = [[0, int(reading[0])]] + [[f, int(reading[f])] for f in range(1, len(reading)) if reading[f] != reading[f - 1]]
-    guided = {"read": {"img": save_fig(plots.attention_bleed(att), f"g_attb_{sid}_seed{seed}.png"),
-                       "words": words, "frames": int(att.shape[0]), "seg": seg}}
     # Step 1 draws these strips: the teacher's frame by frame, the student's all at once.
     student, _ = acoustic("fastspeech", texts[sid], seed=None)
+    guided = {}
     guided["mel"] = {
         "tacotron2": save_fig(plots.mel_clean(out["feat_gen_denorm"].numpy()), f"g_mel_{sid}_tacotron2.png"),
         "fastspeech": save_fig(plots.mel_clean(student["feat_gen_denorm"].numpy()), f"g_mel_{sid}_fastspeech.png"),

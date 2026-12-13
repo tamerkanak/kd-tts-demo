@@ -5,7 +5,7 @@ Machine Learning and Reasoning dersi final demosu. Konu: derin öğrenmede bilgi
 LJSpeech) eğitilmiş hazır bir öğretmen–öğrenci çifti dizüstü bilgisayarda, CPU'da,
 internetsiz çalıştırılıyor.
 
-**Web sürümü:** https://tamerkanak.github.io/kd-tts-demo/ . Yedi adımlık rehberli sayfa: dört adım bu
+**Web sürümü:** https://tamerkanak.github.io/kd-tts-demo/ . Altı adımlık rehberli sayfa: üç adım bu
 TTS çifti, ardından aynı fikrin iki tanınmış örneği (Whisper → Distil-Whisper, BERT → DistilBERT)
 ve bir özet. Modeller tarayıcıda çalışmıyor; sesler, grafikler ve sayılar bu depodaki kodla önceden
 üretildi (`docs/` klasörü, `scripts/export_site.py`, `scripts/other_pairs.py`). Kendi cümlenizi
